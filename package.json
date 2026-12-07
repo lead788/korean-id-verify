@@ -1,0 +1,57 @@
+{
+  "name": "korean-id-verify",
+  "version": "1.0.0",
+  "description": "주민등록증·운전면허증·여권·외국인등록증 진위를 확인하는 Node.js 라이브러리 | Verify Korean resident ID, driver license, passport and alien registration card authenticity.",
+  "keywords": [
+    "korean",
+    "korea",
+    "id-card",
+    "id-verification",
+    "identity-verification",
+    "kyc",
+    "driver-license",
+    "passport",
+    "resident-registration",
+    "apick",
+    "신분증진위확인",
+    "주민등록증진위",
+    "운전면허진위",
+    "여권진위",
+    "외국인등록증진위",
+    "신분증확인"
+  ],
+  "license": "MIT",
+  "author": "APICK (https://apick.app)",
+  "homepage": "https://apick.app/dev_guide/identi_card1?utm_source=npm&utm_medium=lib&utm_campaign=korean-id-verify",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lead788/korean-id-verify.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lead788/korean-id-verify/issues"
+  },
+  "main": "./src/index.cjs",
+  "module": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "sideEffects": false
+}
