@@ -66,6 +66,18 @@ test("verifyAlienCard 은(는) 인증 헤더와 경로로 호출한다", async f
 	} finally { s.server.close(); }
 });
 
+test("verifyResidentCertificateText 은(는) 인증 헤더와 경로로 호출한다", async function () {
+	const s = await serve(function (req, res) { ok(res); });
+	try {
+		const result = await lib.verifyResidentCertificateText({"doc_num1":"sample-doc_num1","doc_num2":"sample-doc_num2","doc_num3":"sample-doc_num3","doc_num4":"sample-doc_num4","type":"sample-type"}, { apiKey: "KEY", baseUrl: s.base });
+		assert.strictEqual(result.api.success, true);
+		assert.strictEqual(s.seen[0].method, "POST");
+		assert.strictEqual(s.seen[0].url, "/rest/identi_card/4");
+		assert.strictEqual(s.seen[0].auth, "Bearer KEY");
+		assert.deepStrictEqual(s.seen[0].body, {"doc_num1":"sample-doc_num1","doc_num2":"sample-doc_num2","doc_num3":"sample-doc_num3","doc_num4":"sample-doc_num4","type":"sample-type"});
+	} finally { s.server.close(); }
+});
+
 test("test 옵션은 /test 경로를 호출한다", async function () {
 	const s = await serve(function (req, res) { ok(res); });
 	try {

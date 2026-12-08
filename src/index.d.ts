@@ -49,7 +49,7 @@ export interface VerifyDriverLicenseInput {
 	licen_no2: string;
 	/** 면허번호 넷째 구획 2자리(그림 8번)입니다. `11-22-333333-44`라면 44입니다. */
 	licen_no3: string;
-	/** 면허증 앞면 오른쪽 작은 사진 아래의 암호일련번호(그림 9번)입니다. 생략하거나 빈 문자열로 보내도 조회되며, 보낸 값은 판정에 쓰이지 않습니다. */
+	/** 면허증 앞면 오른쪽 작은 사진 아래의 암호일련번호(그림 9번, 영문·숫자 6자리)입니다. 보내면 암호일련번호 일치 여부까지 판정합니다. 생략·빈 값이면 면허번호와 인적사항만 판정합니다. 6자리가 아니면 입력 오류로 응답합니다. */
 	ghost_num?: string;
 	/** 주민등록번호 앞 6자리입니다. 보내지 않아도 조회됩니다. 판정에 필요한 값은 생년월일·성명·면허번호입니다. */
 	rrn1?: string;
@@ -85,11 +85,27 @@ export interface VerifyAlienCardInput {
 /** 외국인등록증 진위확인 */
 export function verifyAlienCard(input: VerifyAlienCardInput, options?: ApickOptions): Promise<ApickResponse>;
 
+export interface VerifyResidentCertificateTextInput {
+	/** 문서확인번호 첫째 구획 4자리(그림 1번)입니다. `1234-5678-9012-3456`이라면 1234입니다. */
+	doc_num1: string;
+	/** 문서확인번호 둘째 구획 4자리(그림 2번)입니다. 위 예라면 5678입니다. */
+	doc_num2: string;
+	/** 문서확인번호 셋째 구획 4자리(그림 3번)입니다. 위 예라면 9012입니다. */
+	doc_num3: string;
+	/** 문서확인번호 넷째 구획(그림 4번)입니다. 위 예라면 3456이며, 발급 문서에 따라 5자리(예: 91183)일 수 있습니다. */
+	doc_num4: string;
+	/** 등본·초본을 발급받은 경로 구분입니다. 1: 온라인 발급본, 2: 그 밖의 경로로 발급한 서류. 1과 2 외의 값은 입력 오류입니다. */
+	type: string;
+}
+/** 주민등록등본 진위 확인(텍스트) */
+export function verifyResidentCertificateText(input: VerifyResidentCertificateTextInput, options?: ApickOptions): Promise<ApickResponse>;
+
 export interface ApickClient {
 	verifyResidentCard(input: VerifyResidentCardInput, options?: ApickOptions): Promise<ApickResponse>;
 	verifyDriverLicense(input: VerifyDriverLicenseInput, options?: ApickOptions): Promise<ApickResponse>;
 	verifyPassport(input: VerifyPassportInput, options?: ApickOptions): Promise<ApickResponse>;
 	verifyAlienCard(input: VerifyAlienCardInput, options?: ApickOptions): Promise<ApickResponse>;
+	verifyResidentCertificateText(input: VerifyResidentCertificateTextInput, options?: ApickOptions): Promise<ApickResponse>;
 }
 export function createClient(defaults?: ApickOptions): ApickClient;
 declare const main: typeof verifyResidentCard;

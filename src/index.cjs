@@ -7,6 +7,7 @@ const OPS = {
 	verifyDriverLicense: { path: "/rest/identi_card/2", method: "POST" },
 	verifyPassport: { path: "/rest/identi_card/3", method: "POST" },
 	verifyAlienCard: { path: "/rest/identi_card/5", method: "POST" },
+	verifyResidentCertificateText: { path: "/rest/identi_card/4", method: "POST" },
 };
 
 /** 주민등록증 진위확인 */
@@ -29,6 +30,11 @@ function verifyAlienCard(input, options) {
 	return request(OPS.verifyAlienCard, input, options);
 }
 
+/** 주민등록등본 진위 확인(텍스트) */
+function verifyResidentCertificateText(input, options) {
+	return request(OPS.verifyResidentCertificateText, input, options);
+}
+
 function createClient(defaults) {
 	const base = defaults || {};
 	function bind(fn) { return function (input, options) { return fn(input, Object.assign({}, base, options)); }; }
@@ -37,9 +43,10 @@ function createClient(defaults) {
 		verifyDriverLicense: bind(verifyDriverLicense),
 		verifyPassport: bind(verifyPassport),
 		verifyAlienCard: bind(verifyAlienCard),
+		verifyResidentCertificateText: bind(verifyResidentCertificateText),
 	};
 }
 
 module.exports = verifyResidentCard;
 module.exports.default = verifyResidentCard;
-Object.assign(module.exports, { verifyResidentCard, verifyDriverLicense, verifyPassport, verifyAlienCard, createClient, ApickError });
+Object.assign(module.exports, { verifyResidentCard, verifyDriverLicense, verifyPassport, verifyAlienCard, verifyResidentCertificateText, createClient, ApickError });
