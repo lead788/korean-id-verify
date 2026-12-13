@@ -2,15 +2,47 @@
 
 [![npm](https://img.shields.io/npm/v/korean-id-verify.svg)](https://www.npmjs.com/package/korean-id-verify) [![license](https://img.shields.io/npm/l/korean-id-verify.svg)](LICENSE)
 
-**주민등록증·운전면허증·여권·외국인등록증 진위를 확인하는 Node.js 라이브러리.** Verify Korean resident ID, driver license, passport and alien registration card authenticity.
+**주민등록증·운전면허증·여권·외국인등록증 진위를 확인하는 Node.js 라이브러리.**
+
+**Verify Korean resident ID, driver license, passport and alien registration card authenticity.**
 
 의존성 없음 · Node.js 18+ · TypeScript 타입 포함 · ESM/CommonJS 지원
 
-[에이픽 사이트](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify) · [인증키 발급](https://apick.app/my_page?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify) · [개발가이드](https://apick.app/dev_guide/identi_card1?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify) · [REST 연동 가이드](https://apick.app/dev_guide/start?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify) · [전체 API](https://apick.app/all_products_list?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify)
+Zero dependencies · Node.js 18+ · TypeScript types included · ESM and CommonJS
+
+[에이픽 사이트 Site](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify) · [인증키 발급 Get a key](https://apick.app/my_page?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify) · [개발가이드 Guide](https://apick.app/dev_guide/identi_card1?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify) · [REST 연동 가이드 REST guide](https://apick.app/dev_guide/start?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify) · [전체 API All APIs](https://apick.app/all_products_list?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify)
 
 > 이 기능은 [에이픽(APICK)](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify)의 일부입니다. **인증키 하나로 계좌·신분증·사업자·등기·차량·부동산·택배·OCR·AI 생성까지 에이픽의 모든 API를 그대로 쓸 수 있습니다.**
+>
+> This is one feature of [APICK](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify). **One API key gives you every APICK API — account and ID checks, business and corporate data, registry, vehicles, real estate, parcel tracking, OCR and AI generation.**
 
-## 30초 시작
+## 개요 / Overview
+
+`korean-id-verify`는 에이픽(APICK) REST API 중 **신분증 진위확인** 기능을 Node.js 에서 바로 호출하도록 감싼 의존성 없는 클라이언트입니다. 주민등록증·운전면허증·여권·외국인등록증 진위를 확인하는 Node.js 라이브러리.
+
+- 제공 함수 5개: `verifyResidentCard()`, `verifyDriverLicense()`, `verifyPassport()`, `verifyAlienCard()`, `verifyResidentCertificateText()`.
+- 대표 함수 `verifyResidentCard()` — 주민등록증 진위확인 (필수 입력: `name`, `rrn1`, `rrn2`, `date`).
+- 요청과 응답은 JSON 입니다. 인증키는 `APICK_API_KEY` 환경변수 또는 `{ apiKey }` 옵션으로 넘깁니다.
+- 요금이 차감되지 않는 `{ test: true }` 체험 호출과, 요금 없는 오류 응답을 제공합니다.
+
+`korean-id-verify` is a zero-dependency Node.js client for the **Korean ID card authenticity verification** feature of the APICK REST API. Verify Korean resident ID, driver license, passport and alien registration card authenticity.
+
+- 5 functions: `verifyResidentCard()`, `verifyDriverLicense()`, `verifyPassport()`, `verifyAlienCard()`, `verifyResidentCertificateText()`.
+- Main function `verifyResidentCard()` — ID card verification (required input: `name`, `rrn1`, `rrn2`, `date`).
+- Requests and responses are JSON. Pass the API key with the `APICK_API_KEY` environment variable or the `{ apiKey }` option.
+- A free `{ test: true }` mode returns a fixed sample response without charging points; error responses are never charged.
+
+| 함수 Function | 하는 일 | What it does | 요금 Price |
+| --- | --- | --- | --- |
+| `verifyResidentCard()` | 주민등록증 진위확인 | ID card verification | 40P |
+| `verifyDriverLicense()` | 운전면허증 진위확인 | Driver's license verification | 40P |
+| `verifyPassport()` | 여권 진위확인 | Passport authenticity verification | 40P |
+| `verifyAlienCard()` | 외국인등록증 진위확인 | Alien registration card verification | 40P |
+| `verifyResidentCertificateText()` | 주민등록등본 진위 확인(텍스트) | Resident registration copy verification (text) | 40P |
+
+요금은 실제 호출 기준으로 차감되며 오류 응답은 차감되지 않습니다. / Points are charged per successful call; error responses are free. 자세한 단가는 [개발가이드](https://apick.app/dev_guide/identi_card1?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify)에 있습니다. / Full pricing is in the [developer guide](https://apick.app/dev_guide/identi_card1?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify).
+
+## 30초 시작 / Quick start
 
 ```bash
 npm install korean-id-verify
@@ -20,15 +52,16 @@ npm install korean-id-verify
 const { verifyResidentCard } = require('korean-id-verify');
 
 // 인증키는 APICK_API_KEY 환경변수 또는 { apiKey } 옵션으로 전달합니다.
+// Pass the API key via the APICK_API_KEY environment variable or the { apiKey } option.
 const result = await verifyResidentCard({ name: 'sample-name', rrn1: 'sample-rrn1', rrn2: 'sample-rrn2', date: 'sample-date' });
 console.log(result.data);
 ```
 
-## 에이픽 인증키 발급받기
+## 에이픽 인증키 발급받기 / Get an APICK API key
 
-1. [에이픽 사이트](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify)에서 회원가입합니다. 승인·심사·계약은 없고, 가입하면 무료 포인트가 지급됩니다.
-2. 로그인한 뒤 [마이페이지](https://apick.app/my_page?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify)의 내 정보에서 API 인증키를 발급받아 복사합니다.
-3. 터미널에서 환경변수로 등록합니다. 코드에는 키를 직접 적지 않는 것을 권장합니다.
+1. [에이픽 사이트](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify)에서 회원가입합니다. 승인·심사·계약은 없고, 가입하면 무료 포인트가 지급됩니다. / Sign up at [APICK](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify). No approval or contract is needed, and free points are granted on sign-up.
+2. 로그인한 뒤 [마이페이지](https://apick.app/my_page?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify)의 내 정보에서 API 인증키를 발급받아 복사합니다. / After logging in, copy your API key from [My page](https://apick.app/my_page?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify).
+3. 환경변수로 등록합니다. 코드에는 키를 직접 적지 않는 것을 권장합니다. / Store it in an environment variable instead of hard-coding it.
 
 ```bash
 # macOS / Linux
@@ -38,22 +71,25 @@ export APICK_API_KEY=YOUR_API_KEY
 $env:APICK_API_KEY = "YOUR_API_KEY"
 ```
 
-같은 인증키로 이 패키지뿐 아니라 에이픽의 모든 API를 쓸 수 있습니다. 시작 방법은 [시작하기 가이드](https://apick.app/dev_guide/start?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify)에서 자세히 볼 수 있습니다.
+같은 인증키로 이 패키지뿐 아니라 에이픽의 모든 API를 쓸 수 있습니다. / The same key works for every APICK API. [시작하기 가이드 Getting started](https://apick.app/dev_guide/start?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify)
 
-## 먼저 요금 없이 체험하기
+## 먼저 요금 없이 체험하기 / Try it for free first
 
-1. [에이픽](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify)에 가입하고 인증키를 발급받습니다. 가입하면 무료 포인트가 지급됩니다.
-2. `{ test: true }` 옵션을 주면 요금이 차감되지 않는 고정 응답으로 연동을 확인할 수 있습니다. 응답 값은 형식 확인용 예시이며 실제 조회 결과가 아닙니다.
+`{ test: true }` 옵션(또는 REST 주소 끝의 `/test`)을 주면 포인트가 차감되지 않는 고정 응답으로 연동을 확인할 수 있습니다. 응답 값은 형식 확인용 예시이며 실제 조회 결과가 아닙니다. / With `{ test: true }` (or `/test` at the end of a REST path) you get a fixed sample response and no points are charged. The values are format examples, not real lookup results.
 
 ```js
 await verifyResidentCard({ name: 'sample-name', rrn1: 'sample-rrn1', rrn2: 'sample-rrn2', date: 'sample-date' }, { test: true });
 ```
 
-## REST API 로 직접 호출하기 (RESTful 연동 가이드)
+```bash
+node -e "require('korean-id-verify').verifyResidentCard({'name':'sample-name','rrn1':'sample-rrn1','rrn2':'sample-rrn2','date':'sample-date'}, { test: true }).then(console.log)"
+```
 
-라이브러리 없이 어떤 언어에서든 HTTP 로 호출할 수 있습니다. 요청 주소는 `https://apick.app` 이고, 인증은 `Authorization: Bearer <인증키>` 헤더로 합니다. 주소 끝에 `/test` 를 붙이면 요금 없이 응답 형식을 확인할 수 있습니다.
+## REST API 로 직접 호출하기 / Call the REST API directly
 
-**주민등록증 진위확인** — 요금 없이 먼저 확인(`/test`):
+라이브러리 없이 어떤 언어에서든 HTTP 로 호출할 수 있습니다. 요청 주소는 `https://apick.app`, 인증은 `Authorization: Bearer <인증키>` 헤더입니다. / You can call it from any language over HTTP. Base URL `https://apick.app`, authentication via the `Authorization: Bearer <API key>` header.
+
+**주민등록증 진위확인 / ID card verification** — 요금 없이 먼저 확인(`/test`) / free check first (`/test`):
 
 ```bash
 curl -X POST https://apick.app/rest/identi_card/1/test \
@@ -62,7 +98,7 @@ curl -X POST https://apick.app/rest/identi_card/1/test \
   -d '{"name":"sample-name","rrn1":"sample-rrn1","rrn2":"sample-rrn2","date":"sample-date"}'
 ```
 
-실제 호출은 같은 요청에서 주소의 `/test` 만 빼면 됩니다:
+실제 호출은 같은 요청에서 주소의 `/test` 만 빼면 됩니다. / For a real call, drop `/test` from the URL:
 
 ```bash
 curl -X POST https://apick.app/rest/identi_card/1 \
@@ -71,48 +107,36 @@ curl -X POST https://apick.app/rest/identi_card/1 \
   -d '{"name":"sample-name","rrn1":"sample-rrn1","rrn2":"sample-rrn2","date":"sample-date"}'
 ```
 
-- 성공하면 JSON(또는 PDF 파일)이 오고, 오류는 HTTP 상태와 `error` 정보로 옵니다. 오류 응답은 요금이 차감되지 않습니다.
-- 모든 입력값·응답 예시·오류 코드는 [주민등록증 진위확인 개발가이드](https://apick.app/dev_guide/identi_card1?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify)에 있습니다.
+- 성공하면 JSON(또는 PDF 파일)이 오고, 오류는 HTTP 상태와 `error` 정보로 옵니다. 오류 응답은 요금이 차감되지 않습니다. / Success returns JSON (or a PDF file); errors return an HTTP status and `error` details, and are not charged.
+- 모든 입력값·응답 예시·오류 코드는 [주민등록증 진위확인 개발가이드](https://apick.app/dev_guide/identi_card1?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify)에 있습니다. / Every input, response example and error code is in the [developer guide](https://apick.app/dev_guide/identi_card1?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify).
 
-## 라이브러리로 바로 호출하기
+## 사용법 / Usage
 
-먼저 `npm install korean-id-verify` 를 한 뒤 한 줄로 응답을 확인해 볼 수 있습니다(Node.js 18+).
+함수마다 호출 방법, 입력값(한국어·영어 설명), 응답 샘플, 응답 필드, 오류를 정리했습니다. / For each function: how to call it, inputs (Korean and English descriptions), a sample response, response fields and errors.
 
-```bash
-node -e "require('korean-id-verify').verifyResidentCard({'name':'sample-name','rrn1':'sample-rrn1','rrn2':'sample-rrn2','date':'sample-date'}, { test: true }).then(console.log)"
-```
+### `verifyResidentCard(input, options?)` — 주민등록증 진위확인 / ID card verification
 
-코드에서는 인증키를 환경변수(`APICK_API_KEY`)로 두면 옵션 없이 바로 호출됩니다.
+- **하는 일 / Purpose**: 주민등록증 진위확인 / ID card verification. REST `POST /rest/identi_card/1`, 40P / 40 P.
+- **필수 입력 / Required input**: `name`, `rrn1`, `rrn2`, `date`.
+
+호출 예 / Example call:
 
 ```js
 const { verifyResidentCard } = require('korean-id-verify');
-
 const result = await verifyResidentCard({ name: 'sample-name', rrn1: 'sample-rrn1', rrn2: 'sample-rrn2', date: 'sample-date' });
 console.log(result);
 ```
 
-## 제공 함수
+**입력값 / Parameters**
 
-| 함수 | 설명 | 판매가 |
-| --- | --- | --- |
-| `verifyResidentCard()` | 주민등록증 진위확인 | 40P |
-| `verifyDriverLicense()` | 운전면허증 진위확인 | 40P |
-| `verifyPassport()` | 여권 진위확인 | 40P |
-| `verifyAlienCard()` | 외국인등록증 진위확인 | 40P |
-| `verifyResidentCertificateText()` | 주민등록등본 진위 확인(텍스트) | 40P |
+| 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
+| --- | --- | --- | --- | --- |
+| `name` | string | 필수 / Required | 주민등록증 앞면에 적힌 성명(그림 1번)입니다. 한글 이름을 공백 없이 보냅니다. 예: 홍길동 | Name printed on the front of the resident registration card (figure no. 1). Send the Korean name without spaces. Example: 홍길동 |
+| `rrn1` | string | 필수 / Required | 주민등록번호 앞 6자리(그림 2번)입니다. 하이픈 없이 숫자 6자리로 보냅니다. 예: 900101 | First 6 digits of the resident registration number (figure no. 2). Send exactly 6 digits without a hyphen. Example: 900101 |
+| `rrn2` | string | 필수 / Required | 주민등록번호 뒤 7자리(그림 3번)입니다. 하이픈 없이 숫자 7자리로 보냅니다. 문서 예시는 뒷자리를 가린 값입니다. | Last 7 digits of the resident registration number (figure no. 3). Send exactly 7 digits without a hyphen. The documentation example uses a masked value. |
+| `date` | string | 필수 / Required | 주민등록증 앞면 아래쪽의 발급일자(그림 4번)입니다. 숫자 8자리(YYYYMMDD)로 보냅니다. 예: 20230101. 점·하이픈·공백이 섞이면 입력 오류입니다. | Issue date at the bottom of the front of the resident registration card (figure no. 4). Send 8 digits (YYYYMMDD). Example: 20230101. Mixing in dots, hyphens, or spaces is an input error. |
 
-요금은 실제 호출 기준으로 차감되며 오류 응답은 차감되지 않습니다. 자세한 단가와 규칙은 개발가이드를 확인하세요.
-
-### `verifyResidentCard(input, options?)` — 주민등록증 진위확인
-
-| 파라미터 | 타입 | 필수 | 설명 |
-| --- | --- | --- | --- |
-| `name` | string | 필수 | 주민등록증 앞면에 적힌 성명(그림 1번)입니다. 한글 이름을 공백 없이 보냅니다. 예: 홍길동 |
-| `rrn1` | string | 필수 | 주민등록번호 앞 6자리(그림 2번)입니다. 하이픈 없이 숫자 6자리로 보냅니다. 예: 900101 |
-| `rrn2` | string | 필수 | 주민등록번호 뒤 7자리(그림 3번)입니다. 하이픈 없이 숫자 7자리로 보냅니다. 문서 예시는 뒷자리를 가린 값입니다. |
-| `date` | string | 필수 | 주민등록증 앞면 아래쪽의 발급일자(그림 4번)입니다. 숫자 8자리(YYYYMMDD)로 보냅니다. 예: 20230101. 점·하이픈·공백이 섞이면 입력 오류입니다. |
-
-응답 예시:
+**응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
 ```json
 {
@@ -132,31 +156,61 @@ console.log(result);
 }
 ```
 
-오류 응답(요금 차감 없음):
+**응답 필드 / Response fields** (주요 항목 / main fields)
 
-| HTTP | `error.code` | 메시지 |
+| 필드 Field | 타입 Type | 설명 | Description |
+| --- | --- | --- | --- |
+| `data` | object | 진위 확인 결과 묶음입니다. 실패하면 error 문구가 함께 들어 있으므로 먼저 error 유무를 확인하세요. | Verification result group. On failure an error message is included, so check for error first. |
+| `data.ic_id` | integer | 이번 진위 확인 요청에 부여된 번호입니다. 결과 기록이나 문의 때 함께 전달하세요. 입력 오류로 접수 전에 멈춘 요청에는 없습니다. | Number assigned to this verification request. Provide it when recording results or making inquiries. Absent for requests stopped before submission due to input errors. |
+| `data.type` | integer | 신분증 종류입니다. 이 API는 항상 1입니다.1: 주민등록증2: 운전면허증3: 여권4: 주민등록등본5: 외국인등록증 | ID document type. Always 1 for this API.1: Resident registration card2: Driver's license3: Passport4: Resident registration extract5: Alien registration card |
+| `data.result` | integer | 판정 결과입니다. 1일 때만 진위 확인 통과로 처리하세요.1: 일치(유효한 주민등록증)0: 불일치(기재 내용 또는 발급일자가 다름)2: 판정을 확정하지 못함(msg 안내 확인 후 다시 요청)3: 처리 시간 초과(잠시 후 다시 요청)2·3은 판정이... | Verdict. Treat the verification as passed only when it is 1.1: Match (valid resident registration card)0: Mismatch (the entered details or issue date differ)2: Verdict could not be determined (check the msg guidance, then request again)3: Processing timed out (request again shortly)2·3 are the verdict... |
+| `data.msg` | string | 결과 안내 문구입니다. 일치·불일치 응답에서는 빈 문자열일 수 있으므로, 판정은 문구가 아니라 result 값으로 하세요. | Result message. It may be an empty string for match/mismatch responses, so decide based on the result value, not the message. |
+| `data.error` | string | 실패 사유 문구입니다. 정상 응답에는 없으며, 값이 있으면 아래 오류 응답 표에서 원인과 조치를 확인하세요. | Failure reason message. Absent from normal responses; if present, check the error response table below for the cause and action. |
+| `data.success` | integer | 처리 상태입니다. 1이면 판정이 끝난 정상 응답, 0이면 실패 응답(요금 차감 없음)입니다. | Processing status. 1 is a normal response with a finished verdict; 0 is a failure response (not charged). |
+| `api` | object | 호출 공통 정보입니다. 처리 여부·차감 포인트·처리 시간·차감 기록 번호가 들어 있습니다. | Common call information. Contains whether it was processed, points charged, processing time, and the charge record number. |
+| `api.success` | boolean | 요청을 정상적으로 받아 처리했는지 여부입니다. true여도 진위 판정은 data.result로 따로 확인해야 합니다. | Whether the request was received and processed normally. Even if true, check data.result separately for the verification verdict. |
+| `api.cost` | integer | 이번 호출에서 차감된 포인트입니다. data.error가 있는 실패 응답은 0입니다. | Points charged for this call. 0 for failure responses that contain data.error. |
+| `api.ms` | integer | 요청을 받아 응답을 만들기까지 걸린 시간(밀리초)입니다. 네트워크 왕복 시간은 뺍니다. | Time (milliseconds) taken from receiving the request to building the response. Network round-trip time is excluded. |
+| `api.pl_id` | integer | 포인트 차감 기록 번호입니다. 차감이 있었던 호출에만 값이 있으며 과금 문의 때 사용합니다. | Point charge record number. Present only for calls that were charged; use it for billing inquiries. |
+
+**오류 응답(요금 차감 없음) / Error responses (not charged)**
+
+| HTTP | `error.code` | 메시지 Message |
 | --- | --- | --- |
 | 400 | - | 입력 항목을 확인해 주세요. |
 | 408 | - | 처리 시간 초과로 실패했습니다. 잠시후 다시 시도해 주세요. |
 | 424 | - | 요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요. |
 
-### `verifyDriverLicense(input, options?)` — 운전면허증 진위확인
+### `verifyDriverLicense(input, options?)` — 운전면허증 진위확인 / Driver's license verification
 
-| 파라미터 | 타입 | 필수 | 설명 |
-| --- | --- | --- | --- |
-| `birth_y` | string | 필수 | 생년월일의 연도 4자리(그림 1번)입니다. 예: 1990 |
-| `birth_m` | string | 필수 | 생년월일의 월 2자리(그림 2번)입니다. 한 자리 월은 앞에 0을 붙입니다. 예: 01 |
-| `birth_d` | string | 필수 | 생년월일의 일 2자리(그림 3번)입니다. 한 자리 일은 앞에 0을 붙입니다. 예: 01 |
-| `name` | string | 필수 | 면허증에 적힌 성명(그림 4번)입니다. 공백 없이 보냅니다. 예: 홍길동 |
-| `licen_no0` | string | 필수 | 면허번호 첫째 구획 2자리(그림 5번)입니다. `11-22-333333-44`라면 11입니다. |
-| `licen_no1` | string | 필수 | 면허번호 둘째 구획 2자리(그림 6번)입니다. `11-22-333333-44`라면 22입니다. |
-| `licen_no2` | string | 필수 | 면허번호 셋째 구획 6자리(그림 7번)입니다. `11-22-333333-44`라면 333333입니다. |
-| `licen_no3` | string | 필수 | 면허번호 넷째 구획 2자리(그림 8번)입니다. `11-22-333333-44`라면 44입니다. |
-| `ghost_num` | string | 선택 | 면허증 앞면 오른쪽 작은 사진 아래의 암호일련번호(그림 9번, 영문·숫자 6자리)입니다. 보내면 암호일련번호 일치 여부까지 판정합니다. 생략·빈 값이면 면허번호와 인적사항만 판정합니다. 6자리가 아니면 입력 오류로 응답합니다. |
-| `rrn1` | string | 선택 | 주민등록번호 앞 6자리입니다. 보내지 않아도 조회됩니다. 판정에 필요한 값은 생년월일·성명·면허번호입니다. |
-| `rrn2` | string | 선택 | 주민등록번호 뒤 7자리입니다. 보내지 않아도 조회됩니다. 보낼 때는 하이픈 없이 숫자 7자리로 보냅니다. |
+- **하는 일 / Purpose**: 운전면허증 진위확인 / Driver's license verification. REST `POST /rest/identi_card/2`, 40P / 40 P.
+- **필수 입력 / Required input**: `birth_y`, `birth_m`, `birth_d`, `name`, `licen_no0`, `licen_no1`, `licen_no2`, `licen_no3`.
 
-응답 예시:
+호출 예 / Example call:
+
+```js
+const { verifyDriverLicense } = require('korean-id-verify');
+const result = await verifyDriverLicense({ birth_y: 'sample-birth_y', birth_m: 'sample-birth_m', birth_d: 'sample-birth_d', name: 'sample-name', licen_no0: 'sample-licen_no0', licen_no1: 'sample-licen_no1', licen_no2: 'sample-licen_no2', licen_no3: 'sample-licen_no3' });
+console.log(result);
+```
+
+**입력값 / Parameters**
+
+| 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
+| --- | --- | --- | --- | --- |
+| `birth_y` | string | 필수 / Required | 생년월일의 연도 4자리(그림 1번)입니다. 예: 1990 | 4-digit birth year (figure no. 1). Example: 1990 |
+| `birth_m` | string | 필수 / Required | 생년월일의 월 2자리(그림 2번)입니다. 한 자리 월은 앞에 0을 붙입니다. 예: 01 | 2-digit birth month (figure no. 2). Pad single-digit months with a leading 0. Example: 01 |
+| `birth_d` | string | 필수 / Required | 생년월일의 일 2자리(그림 3번)입니다. 한 자리 일은 앞에 0을 붙입니다. 예: 01 | 2-digit birth day (figure no. 3). Pad single-digit days with a leading 0. Example: 01 |
+| `name` | string | 필수 / Required | 면허증에 적힌 성명(그림 4번)입니다. 공백 없이 보냅니다. 예: 홍길동 | Name printed on the license (figure no. 4). Send without spaces. Example: 홍길동 |
+| `licen_no0` | string | 필수 / Required | 면허번호 첫째 구획 2자리(그림 5번)입니다. `11-22-333333-44`라면 11입니다. | First segment of the license number, 2 digits (figure no. 5). For `11-22-333333-44`, this is 11. |
+| `licen_no1` | string | 필수 / Required | 면허번호 둘째 구획 2자리(그림 6번)입니다. `11-22-333333-44`라면 22입니다. | Second segment of the license number, 2 digits (figure no. 6). For `11-22-333333-44`, this is 22. |
+| `licen_no2` | string | 필수 / Required | 면허번호 셋째 구획 6자리(그림 7번)입니다. `11-22-333333-44`라면 333333입니다. | Third segment of the license number, 6 digits (figure no. 7). For `11-22-333333-44`, this is 333333. |
+| `licen_no3` | string | 필수 / Required | 면허번호 넷째 구획 2자리(그림 8번)입니다. `11-22-333333-44`라면 44입니다. | Fourth segment of the license number, 2 digits (figure no. 8). For `11-22-333333-44`, this is 44. |
+| `ghost_num` | string | 선택 / Optional | 면허증 앞면 오른쪽 작은 사진 아래의 암호일련번호(그림 9번, 영문·숫자 6자리)입니다. 보내면 암호일련번호 일치 여부까지 판정합니다. 생략·빈 값이면 면허번호와 인적사항만 판정합니다. 6자리가 아니면 입력 오류로 응답합니다. | Encrypted serial number (figure no. 9, 6 letters/digits) below the small photo on the right of the license front. If sent, the response also judges whether the encrypted serial number matches. If omitted or empty, only the license number and personal details are judged. A value that is not 6 characters returns an input error. |
+| `rrn1` | string | 선택 / Optional | 주민등록번호 앞 6자리입니다. 보내지 않아도 조회됩니다. 판정에 필요한 값은 생년월일·성명·면허번호입니다. | First 6 digits of the resident registration number. The lookup works without it. The values needed for the judgment are birth date, name, and license number. |
+| `rrn2` | string | 선택 / Optional | 주민등록번호 뒤 7자리입니다. 보내지 않아도 조회됩니다. 보낼 때는 하이픈 없이 숫자 7자리로 보냅니다. | Last 7 digits of the resident registration number. The lookup works without it. When sent, use exactly 7 digits without a hyphen. |
+
+**응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
 ```json
 {
@@ -177,26 +231,57 @@ console.log(result);
 }
 ```
 
-오류 응답(요금 차감 없음):
+**응답 필드 / Response fields** (주요 항목 / main fields)
 
-| HTTP | `error.code` | 메시지 |
+| 필드 Field | 타입 Type | 설명 | Description |
+| --- | --- | --- | --- |
+| `data` | object | 진위 확인 결과 묶음입니다. 실패하면 error 문구가 함께 들어 있으므로 먼저 error 유무를 확인하세요. | Verification result group. On failure an error message is included, so check for error first. |
+| `data.ic_id` | integer | 이번 진위 확인 요청에 부여된 번호입니다. 결과 기록이나 문의 때 함께 전달하세요. 입력 오류로 접수 전에 멈춘 요청에는 없습니다. | Number assigned to this verification request. Provide it when recording results or making inquiries. Absent for requests stopped before submission due to input errors. |
+| `data.type` | integer | 신분증 종류입니다. 이 API는 항상 2입니다.1: 주민등록증2: 운전면허증3: 여권4: 주민등록등본5: 외국인등록증 | ID document type. Always 2 for this API.1: Resident registration card2: Driver's license3: Passport4: Resident registration extract5: Alien registration card |
+| `data.result` | integer | 판정 결과입니다. 1일 때만 진위 확인 통과로 처리하세요.1: 일치0: 불일치(면허번호와 인적사항, 또는 암호일련번호가 맞지 않음. ghost_match로 구분)2: 판정 확인 실패(HTTP 424, 잠시 후 다시 요청)3: 처리 시간 초과(HT... | Verdict. Treat the verification as passed only when it is 1.1: Match0: Mismatch (license number and personal details, or the encrypted serial number, do not match. Distinguish using ghost_match)2: Verdict check failed (HTTP 424, request again shortly)3: Processing timed out (HT... |
+| `data.msg` | string | 결과 안내 문구입니다. 일치면 "운전면허 정보가 일치합니다.", 불일치면 result 0과 함께 불일치 안내 문구가 오며 빈 문자열일 수도 있습니다. 판정은 result와 ghost_match로 하세요. | Result message. For a match: "운전면허 정보가 일치합니다."; for a mismatch, a mismatch message is returned with result 0 and may be an empty string. Decide using result and ghost_match. |
+| `data.ghost_match` | integer | 암호일련번호 일치 여부입니다. ghost_num을 보낸 요청에만 들어가며, 보내지 않은 요청에는 필드가 없습니다(기존 응답과 같음).1: 암호일련번호 일치0: 암호일련번호 불일치판정이 끝난 응답(result 0·1)에만 있습니다. result는 ... | Whether the encrypted serial number matches. Included only in requests that sent ghost_num; the field is absent otherwise (same as the existing response).1: Encrypted serial number matches0: Encrypted serial number does not matchPresent only in responses with a finished verdict (result 0·1). result is ... |
+| `data.error` | string | 실패 사유 문구입니다. 정상 응답에는 없으며, 값이 있으면 아래 오류 응답 표에서 원인과 조치를 확인하세요. | Failure reason message. Absent from normal responses; if present, check the error response table below for the cause and action. |
+| `data.success` | integer | 처리 상태입니다. 1이면 판정이 끝난 정상 응답, 0이면 실패 응답(요금 차감 없음)입니다. | Processing status. 1 is a normal response with a finished verdict; 0 is a failure response (not charged). |
+| `api` | object | 호출 공통 정보입니다. 처리 여부·차감 포인트·처리 시간·차감 기록 번호가 들어 있습니다. | Common call information. Contains whether it was processed, points charged, processing time, and the charge record number. |
+| `api.success` | boolean | 요청을 정상적으로 받아 처리했는지 여부입니다. true여도 진위 판정은 data.result로 따로 확인해야 합니다. | Whether the request was received and processed normally. Even if true, check data.result separately for the verification verdict. |
+| `api.cost` | integer | 이번 호출에서 차감된 포인트입니다. data.error가 있는 실패 응답은 0입니다. | Points charged for this call. 0 for failure responses that contain data.error. |
+| `api.ms` | integer | 요청을 받아 응답을 만들기까지 걸린 시간(밀리초)입니다. 네트워크 왕복 시간은 뺍니다. | Time (milliseconds) taken from receiving the request to building the response. Network round-trip time is excluded. |
+| `api.pl_id` | integer | 포인트 차감 기록 번호입니다. 차감이 있었던 호출에만 값이 있으며 과금 문의 때 사용합니다. | Point charge record number. Present only for calls that were charged; use it for billing inquiries. |
+
+**오류 응답(요금 차감 없음) / Error responses (not charged)**
+
+| HTTP | `error.code` | 메시지 Message |
 | --- | --- | --- |
 | 400 | - | 입력 항목을 확인해 주세요. |
 | 408 | - | 처리 시간 초과로 실패했습니다. 잠시후 다시 시도해 주세요. |
 | 424 | - | 조회 결과를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요. |
 | 424 | - | 요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요. |
 
-### `verifyPassport(input, options?)` — 여권 진위확인
+### `verifyPassport(input, options?)` — 여권 진위확인 / Passport authenticity verification
 
-| 파라미터 | 타입 | 필수 | 설명 |
-| --- | --- | --- | --- |
-| `name` | string | 필수 | 여권의 한글 성명(그림 1번)입니다. 공백 없이 보냅니다. 예: 홍길동 |
-| `pass_num` | string | 필수 | 여권번호(그림 2번)입니다. 영문자와 숫자를 붙여서 보내며, 소문자로 보내도 대문자로 바꿔 확인합니다. 예: M12345678 |
-| `made_date` | string | 필수 | 발급일(그림 3번)입니다. 숫자 8자리(YYYYMMDD)로 보냅니다. 예: 20230101 |
-| `exp_date` | string | 필수 | 기간만료일(그림 4번)입니다. 숫자 8자리(YYYYMMDD)로 보냅니다. 예: 20330101 |
-| `birth_date` | string | 필수 | 생년월일(그림 5번)입니다. 숫자 8자리(YYYYMMDD)로 보냅니다. 예: 19900101 |
+- **하는 일 / Purpose**: 여권 진위확인 / Passport authenticity verification. REST `POST /rest/identi_card/3`, 40P / 40 P.
+- **필수 입력 / Required input**: `name`, `pass_num`, `made_date`, `exp_date`, `birth_date`.
 
-응답 예시:
+호출 예 / Example call:
+
+```js
+const { verifyPassport } = require('korean-id-verify');
+const result = await verifyPassport({ name: 'sample-name', pass_num: 'sample-pass_num', made_date: 'sample-made_date', exp_date: 'sample-exp_date', birth_date: 'sample-birth_date' });
+console.log(result);
+```
+
+**입력값 / Parameters**
+
+| 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
+| --- | --- | --- | --- | --- |
+| `name` | string | 필수 / Required | 여권의 한글 성명(그림 1번)입니다. 공백 없이 보냅니다. 예: 홍길동 | Korean name on the passport (figure no. 1). Send without spaces. Example: 홍길동 |
+| `pass_num` | string | 필수 / Required | 여권번호(그림 2번)입니다. 영문자와 숫자를 붙여서 보내며, 소문자로 보내도 대문자로 바꿔 확인합니다. 예: M12345678 | Passport number (figure no. 2). Send letters and digits together; lowercase is converted to uppercase for checking. Example: M12345678 |
+| `made_date` | string | 필수 / Required | 발급일(그림 3번)입니다. 숫자 8자리(YYYYMMDD)로 보냅니다. 예: 20230101 | Issue date (figure no. 3). Send 8 digits (YYYYMMDD). Example: 20230101 |
+| `exp_date` | string | 필수 / Required | 기간만료일(그림 4번)입니다. 숫자 8자리(YYYYMMDD)로 보냅니다. 예: 20330101 | Expiry date (figure no. 4). Send 8 digits (YYYYMMDD). Example: 20330101 |
+| `birth_date` | string | 필수 / Required | 생년월일(그림 5번)입니다. 숫자 8자리(YYYYMMDD)로 보냅니다. 예: 19900101 | Date of birth (figure no. 5). Send 8 digits (YYYYMMDD). Example: 19900101 |
+
+**응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
 ```json
 {
@@ -216,23 +301,53 @@ console.log(result);
 }
 ```
 
-오류 응답(요금 차감 없음):
+**응답 필드 / Response fields** (주요 항목 / main fields)
 
-| HTTP | `error.code` | 메시지 |
+| 필드 Field | 타입 Type | 설명 | Description |
+| --- | --- | --- | --- |
+| `data` | object | 진위 확인 결과 묶음입니다. 실패하면 error 문구가 함께 들어 있으므로 먼저 error 유무를 확인하세요. | Verification result group. On failure an error message is included, so check for error first. |
+| `data.ic_id` | integer | 이번 진위 확인 요청에 부여된 번호입니다. 결과 기록이나 문의 때 함께 전달하세요. 입력 오류로 접수 전에 멈춘 요청에는 없습니다. | Number assigned to this verification request. Provide it when recording results or making inquiries. Absent for requests stopped before submission due to input errors. |
+| `data.type` | integer | 신분증 종류입니다. 이 API는 항상 3입니다.1: 주민등록증2: 운전면허증3: 여권4: 주민등록등본5: 외국인등록증 | ID document type. Always 3 for this API.1: Resident registration card2: Driver's license3: Passport4: Resident registration extract5: Alien registration card |
+| `data.result` | integer | 판정 결과입니다. 1일 때만 진위 확인 통과로 처리하세요.1: 일치(유효한 여권)0: 불일치 또는 유효하지 않은 여권2: 판정을 확정하지 못함(msg 안내 확인 후 다시 요청)3: 처리 시간 초과(잠시 후 다시 요청)2·3은 판정이 끝나지 않아 ... | Verdict. Treat the verification as passed only when it is 1.1: Match (valid passport)0: Mismatch or invalid passport2: Verdict could not be determined (check the msg guidance, then request again)3: Processing timed out (request again shortly)2·3 mean the verdict was not completed, so ... |
+| `data.msg` | string | 결과 안내 문구입니다. 예: "[유효한 여권]여권정보가 일치 합니다." 빈 문자열일 수 있으므로 판정은 문구가 아니라 result 값으로 하세요. | Result message. Example: "[유효한 여권]여권정보가 일치 합니다." It may be an empty string, so decide based on the result value, not the message. |
+| `data.error` | string | 실패 사유 문구입니다. 정상 응답에는 없으며, 값이 있으면 아래 오류 응답 표에서 원인과 조치를 확인하세요. | Failure reason message. Absent from normal responses; if present, check the error response table below for the cause and action. |
+| `data.success` | integer | 처리 상태입니다. 1이면 판정이 끝난 정상 응답, 0이면 실패 응답(요금 차감 없음)입니다. | Processing status. 1 is a normal response with a finished verdict; 0 is a failure response (not charged). |
+| `api` | object | 호출 공통 정보입니다. 처리 여부·차감 포인트·처리 시간·차감 기록 번호가 들어 있습니다. | Common call information. Contains whether it was processed, points charged, processing time, and the charge record number. |
+| `api.success` | boolean | 요청을 정상적으로 받아 처리했는지 여부입니다. true여도 진위 판정은 data.result로 따로 확인해야 합니다. | Whether the request was received and processed normally. Even if true, check data.result separately for the verification verdict. |
+| `api.cost` | integer | 이번 호출에서 차감된 포인트입니다. data.error가 있는 실패 응답은 0입니다. | Points charged for this call. 0 for failure responses that contain data.error. |
+| `api.ms` | integer | 요청을 받아 응답을 만들기까지 걸린 시간(밀리초)입니다. 네트워크 왕복 시간은 뺍니다. | Time (milliseconds) taken from receiving the request to building the response. Network round-trip time is excluded. |
+| `api.pl_id` | integer | 포인트 차감 기록 번호입니다. 차감이 있었던 호출에만 값이 있으며 과금 문의 때 사용합니다. | Point charge record number. Present only for calls that were charged; use it for billing inquiries. |
+
+**오류 응답(요금 차감 없음) / Error responses (not charged)**
+
+| HTTP | `error.code` | 메시지 Message |
 | --- | --- | --- |
 | 400 | - | 입력 항목을 확인해 주세요. |
 | 408 | - | 처리 시간 초과로 실패했습니다. 잠시후 다시 시도해 주세요. |
 | 424 | - | 요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요. |
 
-### `verifyAlienCard(input, options?)` — 외국인등록증 진위확인
+### `verifyAlienCard(input, options?)` — 외국인등록증 진위확인 / Alien registration card verification
 
-| 파라미터 | 타입 | 필수 | 설명 |
-| --- | --- | --- | --- |
-| `rrn` | string | 필수 | 외국인등록번호 13자리(그림 1번)입니다. 하이픈 없이 숫자 13자리로 보냅니다. 하이픈을 넣으면 14자가 되어 입력 오류입니다. |
-| `made_date` | string | 필수 | 발급일자(그림 2번)입니다. 하이픈을 넣은 10자리(YYYY-MM-DD)로 보냅니다. 예: 2020-01-01. 다른 진위 확인 API와 달리 숫자 8자리가 아닙니다. |
-| `card_sn` | string | 조건부 | 카드 뒷면의 일련번호 11자리(그림 3번)입니다. 2011-01-01 이후 발급된 등록증은 필수이고, 그 이전 발급분은 생략하거나 빈 문자열로 보냅니다. 값을 보낼 때는 반드시 11자리여야 합니다. |
+- **하는 일 / Purpose**: 외국인등록증 진위확인 / Alien registration card verification. REST `POST /rest/identi_card/5`, 40P / 40 P.
+- **필수 입력 / Required input**: `rrn`, `made_date` (조건부 입력 있음 / has conditional inputs).
 
-응답 예시:
+호출 예 / Example call:
+
+```js
+const { verifyAlienCard } = require('korean-id-verify');
+const result = await verifyAlienCard({ rrn: 'sample-rrn', made_date: 'sample-made_date', card_sn: 'sample-card_sn' });
+console.log(result);
+```
+
+**입력값 / Parameters**
+
+| 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
+| --- | --- | --- | --- | --- |
+| `rrn` | string | 필수 / Required | 외국인등록번호 13자리(그림 1번)입니다. 하이픈 없이 숫자 13자리로 보냅니다. 하이픈을 넣으면 14자가 되어 입력 오류입니다. | 13-digit foreign registration number (figure no. 1). Send 13 digits without a hyphen. Including a hyphen makes it 14 characters, which is an input error. |
+| `made_date` | string | 필수 / Required | 발급일자(그림 2번)입니다. 하이픈을 넣은 10자리(YYYY-MM-DD)로 보냅니다. 예: 2020-01-01. 다른 진위 확인 API와 달리 숫자 8자리가 아닙니다. | Issue date (figure no. 2). Send 10 characters with hyphens (YYYY-MM-DD). Example: 2020-01-01. Unlike other verification APIs, this is not 8 digits. |
+| `card_sn` | string | 조건부 / Conditional | 카드 뒷면의 일련번호 11자리(그림 3번)입니다. 2011-01-01 이후 발급된 등록증은 필수이고, 그 이전 발급분은 생략하거나 빈 문자열로 보냅니다. 값을 보낼 때는 반드시 11자리여야 합니다. | 11-digit serial number on the back of the card (figure no. 3). Required for cards issued on or after 2011-01-01; for earlier cards, omit it or send an empty string. When a value is sent, it must be exactly 11 digits. |
+
+**응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
 ```json
 {
@@ -252,25 +367,55 @@ console.log(result);
 }
 ```
 
-오류 응답(요금 차감 없음):
+**응답 필드 / Response fields** (주요 항목 / main fields)
 
-| HTTP | `error.code` | 메시지 |
+| 필드 Field | 타입 Type | 설명 | Description |
+| --- | --- | --- | --- |
+| `data` | object | 진위 확인 결과 묶음입니다. 실패하면 error 문구가 함께 들어 있으므로 먼저 error 유무를 확인하세요. | Verification result group. On failure an error message is included, so check for error first. |
+| `data.ic_id` | integer | 이번 진위 확인 요청에 부여된 번호입니다. 결과 기록이나 문의 때 함께 전달하세요. 입력 오류로 접수 전에 멈춘 요청에는 없습니다. | Number assigned to this verification request. Provide it when recording results or making inquiries. Absent for requests stopped before submission due to input errors. |
+| `data.type` | integer | 신분증 종류입니다. 이 API는 항상 5입니다.1: 주민등록증2: 운전면허증3: 여권4: 주민등록등본5: 외국인등록증 | ID document type. Always 5 for this API.1: Resident registration card2: Driver's license3: Passport4: Resident registration extract5: Alien registration card |
+| `data.result` | integer | 판정 결과입니다. 1일 때만 진위 확인 통과로 처리하세요.1: 일치0: 불일치2: 판정을 확정하지 못함(msg 안내 확인 후 다시 요청)3: 처리 시간 초과(잠시 후 다시 요청)2·3은 판정이 끝나지 않아 요금 차감 없음(api.cost 0). | Verdict. Treat the verification as passed only when it is 1.1: Match0: Mismatch2: Verdict could not be determined (check the msg guidance, then request again)3: Processing timed out (request again shortly)2·3 mean the verdict was not completed, so no charge (api.cost 0). |
+| `data.msg` | string | 결과 안내 문구입니다. 입력한 등록번호·발급일자·일련번호가 문구 안에 함께 들어 있을 수 있으므로 화면이나 로그에 그대로 남기지 마세요. 판정은 result 값으로 하세요. | Result message. The registration number, issue date, and serial number you entered may appear in the message, so do not leave it as is on screen or in logs. Decide based on the result value. |
+| `data.error` | string | 실패 사유 문구입니다. 정상 응답에는 없으며, 값이 있으면 아래 오류 응답 표에서 원인과 조치를 확인하세요. | Failure reason message. Absent from normal responses; if present, check the error response table below for the cause and action. |
+| `data.success` | integer | 처리 상태입니다. 1이면 판정이 끝난 정상 응답, 0이면 실패 응답(요금 차감 없음)입니다. | Processing status. 1 is a normal response with a finished verdict; 0 is a failure response (not charged). |
+| `api` | object | 호출 공통 정보입니다. 처리 여부·차감 포인트·처리 시간·차감 기록 번호가 들어 있습니다. | Common call information. Contains whether it was processed, points charged, processing time, and the charge record number. |
+| `api.success` | boolean | 요청을 정상적으로 받아 처리했는지 여부입니다. true여도 진위 판정은 data.result로 따로 확인해야 합니다. | Whether the request was received and processed normally. Even if true, check data.result separately for the verification verdict. |
+| `api.cost` | integer | 이번 호출에서 차감된 포인트입니다. data.error가 있는 실패 응답은 0입니다. | Points charged for this call. 0 for failure responses that contain data.error. |
+| `api.ms` | integer | 요청을 받아 응답을 만들기까지 걸린 시간(밀리초)입니다. 네트워크 왕복 시간은 뺍니다. | Time (milliseconds) taken from receiving the request to building the response. Network round-trip time is excluded. |
+| `api.pl_id` | integer | 포인트 차감 기록 번호입니다. 차감이 있었던 호출에만 값이 있으며 과금 문의 때 사용합니다. | Point charge record number. Present only for calls that were charged; use it for billing inquiries. |
+
+**오류 응답(요금 차감 없음) / Error responses (not charged)**
+
+| HTTP | `error.code` | 메시지 Message |
 | --- | --- | --- |
 | 400 | - | 입력 항목을 확인해 주세요. |
 | 408 | - | 처리 시간 초과로 실패했습니다. 잠시후 다시 시도해 주세요. |
 | 424 | - | 요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요. |
 
-### `verifyResidentCertificateText(input, options?)` — 주민등록등본 진위 확인(텍스트)
+### `verifyResidentCertificateText(input, options?)` — 주민등록등본 진위 확인(텍스트) / Resident registration copy verification (text)
 
-| 파라미터 | 타입 | 필수 | 설명 |
-| --- | --- | --- | --- |
-| `doc_num1` | string | 필수 | 문서확인번호 첫째 구획 4자리(그림 1번)입니다. `1234-5678-9012-3456`이라면 1234입니다. |
-| `doc_num2` | string | 필수 | 문서확인번호 둘째 구획 4자리(그림 2번)입니다. 위 예라면 5678입니다. |
-| `doc_num3` | string | 필수 | 문서확인번호 셋째 구획 4자리(그림 3번)입니다. 위 예라면 9012입니다. |
-| `doc_num4` | string | 필수 | 문서확인번호 넷째 구획(그림 4번)입니다. 위 예라면 3456이며, 발급 문서에 따라 5자리(예: 91183)일 수 있습니다. |
-| `type` | string | 필수 | 등본·초본을 발급받은 경로 구분입니다. 1: 온라인 발급본, 2: 그 밖의 경로로 발급한 서류. 1과 2 외의 값은 입력 오류입니다. |
+- **하는 일 / Purpose**: 주민등록등본 진위 확인(텍스트) / Resident registration copy verification (text). REST `POST /rest/identi_card/4`, 40P / 40 P.
+- **필수 입력 / Required input**: `doc_num1`, `doc_num2`, `doc_num3`, `doc_num4`, `type`.
 
-응답 예시:
+호출 예 / Example call:
+
+```js
+const { verifyResidentCertificateText } = require('korean-id-verify');
+const result = await verifyResidentCertificateText({ doc_num1: 'sample-doc_num1', doc_num2: 'sample-doc_num2', doc_num3: 'sample-doc_num3', doc_num4: 'sample-doc_num4', type: 'sample-type' });
+console.log(result);
+```
+
+**입력값 / Parameters**
+
+| 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
+| --- | --- | --- | --- | --- |
+| `doc_num1` | string | 필수 / Required | 문서확인번호 첫째 구획 4자리(그림 1번)입니다. `1234-5678-9012-3456`이라면 1234입니다. | First segment of the document verification number, 4 digits (figure no. 1). For `1234-5678-9012-3456`, this is 1234. |
+| `doc_num2` | string | 필수 / Required | 문서확인번호 둘째 구획 4자리(그림 2번)입니다. 위 예라면 5678입니다. | Second segment of the document verification number, 4 digits (figure no. 2). In the example above, 5678. |
+| `doc_num3` | string | 필수 / Required | 문서확인번호 셋째 구획 4자리(그림 3번)입니다. 위 예라면 9012입니다. | Third segment of the document verification number, 4 digits (figure no. 3). In the example above, 9012. |
+| `doc_num4` | string | 필수 / Required | 문서확인번호 넷째 구획(그림 4번)입니다. 위 예라면 3456이며, 발급 문서에 따라 5자리(예: 91183)일 수 있습니다. | Fourth segment of the document verification number (figure no. 4). In the example above, 3456; depending on the issued document, it may be 5 digits (e.g., 91183). |
+| `type` | string | 필수 / Required | 등본·초본을 발급받은 경로 구분입니다. 1: 온라인 발급본, 2: 그 밖의 경로로 발급한 서류. 1과 2 외의 값은 입력 오류입니다. | Channel through which the full/abstract copy was issued. 1: issued online, 2: document issued through another channel. Any value other than 1 or 2 is an input error. |
+
+**응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
 ```json
 {
@@ -290,41 +435,59 @@ console.log(result);
 }
 ```
 
-오류 응답(요금 차감 없음):
+**응답 필드 / Response fields** (주요 항목 / main fields)
 
-| HTTP | `error.code` | 메시지 |
+| 필드 Field | 타입 Type | 설명 | Description |
+| --- | --- | --- | --- |
+| `data` | object | 진위 확인 결과 묶음입니다. 실패하면 error 문구가 함께 들어 있으므로 먼저 error 유무를 확인하세요. | Verification result group. On failure an error message is included, so check for error first. |
+| `data.ic_id` | integer | 이번 진위 확인 요청에 부여된 번호입니다. 결과 기록이나 문의 때 함께 전달하세요. 입력 오류로 접수 전에 멈춘 요청에는 없습니다. | Number assigned to this verification request. Provide it when recording results or making inquiries. Absent for requests stopped before submission due to input errors. |
+| `data.type` | integer | 신분증·문서 종류입니다. 이 API는 항상 4이며, 요청의 발급 경로 구분(type)과는 다른 값입니다.1: 주민등록증2: 운전면허증3: 여권4: 주민등록등본5: 외국인등록증 | ID document/document type. Always 4 for this API; it is a different value from the issuance route type (type) in the request.1: Resident registration card2: Driver's license3: Passport4: Resident registration extract5: Alien registration card |
+| `data.result` | integer | 판정 결과입니다. 1일 때만 진위 확인 통과로 처리하세요.1: 실제 발급된 등본0: 일치하는 발급 문서 없음2: 판정을 확정하지 못함(msg 안내 확인 후 다시 요청)3: 처리 시간 초과(잠시 후 다시 요청)2·3은 판정이 끝나지 않아 요금 차감... | Verdict. Treat the verification as passed only when it is 1.1: Actually issued extract0: No matching issued document2: Verdict could not be determined (check the msg guidance, then request again)3: Processing timed out (request again shortly)2·3 mean the verdict was not completed, so no charge... |
+| `data.msg` | string | 결과 안내 문구입니다. 빈 문자열일 수 있으므로 판정은 문구가 아니라 result 값으로 하세요. | Result message. It may be an empty string, so decide based on the result value, not the message. |
+| `data.error` | string | 실패 사유 문구입니다. 정상 응답에는 없으며, 값이 있으면 아래 오류 응답 표에서 원인과 조치를 확인하세요. | Failure reason message. Absent from normal responses; if present, check the error response table below for the cause and action. |
+| `data.success` | integer | 처리 상태입니다. 1이면 판정이 끝난 정상 응답, 0이면 실패 응답(요금 차감 없음)입니다. | Processing status. 1 is a normal response with a finished verdict; 0 is a failure response (not charged). |
+| `api` | object | 호출 공통 정보입니다. 처리 여부·차감 포인트·처리 시간·차감 기록 번호가 들어 있습니다. | Common call information. Contains whether it was processed, points charged, processing time, and the charge record number. |
+| `api.success` | boolean | 요청을 정상적으로 받아 처리했는지 여부입니다. true여도 진위 판정은 data.result로 따로 확인해야 합니다. | Whether the request was received and processed normally. Even if true, check data.result separately for the verification verdict. |
+| `api.cost` | integer | 이번 호출에서 차감된 포인트입니다. data.error가 있는 실패 응답은 0입니다. | Points charged for this call. 0 for failure responses that contain data.error. |
+| `api.ms` | integer | 요청을 받아 응답을 만들기까지 걸린 시간(밀리초)입니다. 네트워크 왕복 시간은 뺍니다. | Time (milliseconds) taken from receiving the request to building the response. Network round-trip time is excluded. |
+| `api.pl_id` | integer | 포인트 차감 기록 번호입니다. 차감이 있었던 호출에만 값이 있으며 과금 문의 때 사용합니다. | Point charge record number. Present only for calls that were charged; use it for billing inquiries. |
+
+**오류 응답(요금 차감 없음) / Error responses (not charged)**
+
+| HTTP | `error.code` | 메시지 Message |
 | --- | --- | --- |
 | 400 | - | 입력 항목을 확인해 주세요. |
 | 408 | - | 처리 시간 초과로 실패했습니다. 잠시후 다시 시도해 주세요. |
 | 424 | - | 요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요. |
 
-## 옵션
+## 옵션 / Options
 
 ```js
 { apiKey, test, baseUrl, timeoutMs }
 ```
 
-- `apiKey` — 생략하면 `APICK_API_KEY` 환경변수를 사용합니다.
-- `test` — `true` 이면 요금 없는 고정 응답으로 호출합니다.
-- 실패하면 `ApickError`(`status`, `code`, `message`, `response`)를 던집니다.
+- `apiKey` — 생략하면 `APICK_API_KEY` 환경변수를 사용합니다. / Falls back to the `APICK_API_KEY` environment variable.
+- `test` — `true` 이면 요금 없는 고정 응답으로 호출합니다. / `true` uses the free fixed-response test mode.
+- `baseUrl`, `timeoutMs` — 주소와 제한 시간(밀리초)을 바꿉니다. / Override the base URL and the timeout in milliseconds.
+- 실패하면 `ApickError`(`status`, `code`, `message`, `response`)를 던집니다. / Failures throw `ApickError` (`status`, `code`, `message`, `response`).
 
-## AI 에이전트로 쓰기
+## AI 에이전트로 쓰기 / Use from AI agents
 
-Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npmjs.com/package/apick-mcp)로 에이픽 도구를 바로 쓸 수 있습니다.
+Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npmjs.com/package/apick-mcp)로 에이픽 도구를 바로 쓸 수 있습니다. / MCP clients such as Claude or Cursor can use APICK tools directly through [`apick-mcp`](https://www.npmjs.com/package/apick-mcp).
 
-## 에이픽 하나로 모든 API
+## 에이픽 하나로 모든 API / One key, every API
 
-이 패키지는 에이픽이 제공하는 수많은 API 중 하나입니다. 같은 인증키로 다른 기능을 추가해도 새 계약·새 심사·새 연동 방식이 필요 없습니다.
+이 패키지는 에이픽이 제공하는 수많은 API 중 하나입니다. 같은 인증키로 다른 기능을 추가해도 새 계약·새 심사·새 연동 방식이 필요 없습니다. / This package is one of many APICK APIs. Adding another feature needs no new contract, review or integration style.
 
-- **가입 한 번으로 시작** — 승인·심사·계약 없이 회원가입만으로 바로 연동합니다.
-- **필요한 기능을 그때그때 추가** — 계좌·본인 확인, 사업자·기업 정보, 등기부등본, 차량·부동산, 택배, 주소, 문서 OCR, 음성·이미지·영상 생성까지 모두 같은 인증키와 같은 요청 형식입니다.
-- **쓴 만큼만, 가격은 모두 공개** — 월 고정비 없이 건당 판매가를 먼저 확인하고, 정상 처리된 요청에만 포인트가 차감됩니다.
-- **체험부터 무료로** — `test: true` 옵션은 요금 없이 응답 형식을 확인합니다.
-- **개발자도, 비개발자도** — REST·npm 라이브러리·AI 도구(MCP)로 같은 요금에 연결하고, 개발 없이 사이트에서 바로 쓰는 업무도 있습니다.
+- **가입 한 번으로 시작 / Start with one sign-up** — 승인·심사·계약 없이 회원가입만으로 바로 연동합니다. / No approval or contract.
+- **필요한 기능을 그때그때 추가 / Add features as you need** — 계좌·본인 확인, 사업자·기업 정보, 등기부등본, 차량·부동산, 택배, 주소, 문서 OCR, 음성·이미지·영상 생성까지 같은 인증키와 같은 요청 형식입니다. / Account and identity checks, business data, registry, vehicles, real estate, parcels, addresses, document OCR and voice/image/video generation share one key and one request style.
+- **쓴 만큼만, 가격은 모두 공개 / Pay for what you use** — 월 고정비 없이 건당 판매가를 먼저 확인하고, 정상 처리된 요청에만 포인트가 차감됩니다. / No monthly fee; per-call prices are public and only successful requests are charged.
+- **체험부터 무료로 / Free to try** — `test: true` 옵션은 요금 없이 응답 형식을 확인합니다. / `test: true` shows the response format at no cost.
+- **개발자도, 비개발자도 / For developers and non-developers** — REST·npm 라이브러리·AI 도구(MCP)로 같은 요금에 연결하고, 개발 없이 사이트에서 바로 쓰는 업무도 있습니다. / Connect through REST, npm or MCP at the same price, or use many tasks on the website without coding.
 
-[에이픽에서 전체 API 보기](https://apick.app/all_products_list?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify) · [다른 기능별 패키지 모음](https://github.com/lead788/awesome-korean-api)
+[에이픽에서 전체 API 보기 / Browse all APIs](https://apick.app/all_products_list?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify) · [다른 기능별 패키지 모음 / More packages](https://github.com/lead788/awesome-korean-api)
 
-## 에이픽이 지원하는 전체 상품 (356개)
+## 에이픽이 지원하는 전체 상품 (369개)
 
 에이픽의 모든 상품은 **같은 인증키 하나**로 쓸 수 있습니다. 상품마다 이용 방법은 세 가지입니다.
 
@@ -334,32 +497,32 @@ Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npm
 | 통합 SDK [`apick-api`](https://www.npmjs.com/package/apick-api) · AI 도구 [`apick-mcp`](https://www.npmjs.com/package/apick-mcp) | 별도 패키지가 없는 상품을 포함해 **모든 상품**을 쓸 수 있습니다. 코드에서는 `apick-api`, Claude·Cursor 같은 AI 에이전트에서는 `apick-mcp` 를 쓰세요. |
 | REST API | 어떤 언어에서든 HTTP 로 **모든 상품**을 호출합니다. [REST 연동 가이드](https://apick.app/dev_guide/start?utm_source=github&utm_medium=readme&utm_campaign=korean-id-verify)와 [전체 상품 목록](https://apick.app/all_products_list?utm_source=github&utm_medium=readme&utm_campaign=korean-id-verify)에서 입력값과 응답을 확인하세요. |
 
-기능별 패키지 79종을 한곳에 모은 목록은 [awesome-korean-api](https://github.com/lead788/awesome-korean-api) 에서도 볼 수 있습니다. 패키지가 없는 상품도 `apick-api`·`apick-mcp`·REST API 로 같은 요금에 쓸 수 있습니다.
+기능별 패키지 112종을 한곳에 모은 목록은 [awesome-korean-api](https://github.com/lead788/awesome-korean-api) 에서도 볼 수 있습니다. 패키지가 없는 상품도 `apick-api`·`apick-mcp`·REST API 로 같은 요금에 쓸 수 있습니다.
 
 <details>
 <summary><b>계좌·본인 확인 (26개)</b></summary>
 
 | 분류 | 기능별 패키지 (npm·GitHub) | 패키지 없이 `apick-api`·`apick-mcp`·REST API 로 쓰는 상품 |
 | --- | --- | --- |
-| 진위 확인 | [`korean-tax-verify`](https://www.npmjs.com/package/korean-tax-verify) — 전자세금계산서 발급사실 확인<br>**[`korean-id-verify`](https://www.npmjs.com/package/korean-id-verify) (이 패키지)** — (텍스트) 주민등록증 진위 확인, (텍스트) 운전면허증 진위 확인, (텍스트) 여권 진위 확인, (텍스트) 주민등록등본 진위 확인, (텍스트) 외국인등록증 진위 확인<br>[`korean-id-image-verify`](https://www.npmjs.com/package/korean-id-image-verify) — (이미지·PDF) 주민등록증 진위 확인, (이미지·PDF) 운전면허증 진위 확인, (이미지·PDF) 여권 진위 확인<br>[`korean-name-rrn-verify`](https://www.npmjs.com/package/korean-name-rrn-verify) — 성명/주민등록번호 실명확인 | (이미지·PDF) 주민등록등본 진위 확인 · (이미지·PDF) 외국인등록증 진위 확인 |
+| 진위 확인 | [`korean-tax-verify`](https://www.npmjs.com/package/korean-tax-verify) — 전자세금계산서 발급사실 확인<br>**[`korean-id-verify`](https://www.npmjs.com/package/korean-id-verify) (이 패키지)** — (텍스트) 주민등록증 진위 확인, (텍스트) 운전면허증 진위 확인, (텍스트) 여권 진위 확인, (텍스트) 주민등록등본 진위 확인, (텍스트) 외국인등록증 진위 확인<br>[`korean-id-image-verify`](https://www.npmjs.com/package/korean-id-image-verify) — (이미지·PDF) 주민등록증 진위 확인, (이미지·PDF) 운전면허증 진위 확인, (이미지·PDF) 여권 진위 확인<br>[`korean-document-authenticity`](https://www.npmjs.com/package/korean-document-authenticity) — (이미지·PDF) 주민등록등본 진위 확인, (이미지·PDF) 외국인등록증 진위 확인<br>[`korean-name-rrn-verify`](https://www.npmjs.com/package/korean-name-rrn-verify) — 성명/주민등록번호 실명확인 | - |
 | 금융 | [`korean-transfer-1won`](https://www.npmjs.com/package/korean-transfer-1won) — 1원 인증<br>[`korean-interest-rate`](https://www.npmjs.com/package/korean-interest-rate) — 대출금리 조회, 국제금리 조회<br>[`korean-account-holder`](https://www.npmjs.com/package/korean-account-holder) — 계좌 예금주 실명 조회, 은행코드 조회 | - |
 | 정보 조회 | [`korean-pccc`](https://www.npmjs.com/package/korean-pccc) — 개인통관고유부호, 개인통관고유부호 조회 | - |
 | 유효성 검사 | [`korean-email-validator`](https://www.npmjs.com/package/korean-email-validator) — 이메일 유효성 검사, 이메일 위험도 일괄 검사<br>[`korean-phone-validator`](https://www.npmjs.com/package/korean-phone-validator) — 전화번호 유효성 검사, 스팸/광고/범죄 전화번호 조회 | - |
-| 자격·진위확인 | - | 자격 확인서 진위확인 조회 |
+| 자격·진위확인 | [`korean-qualification-verify`](https://www.npmjs.com/package/korean-qualification-verify) — 자격 확인서 진위확인 조회 | - |
 | 개인 검증·채용 | [`korean-verification-packages`](https://www.npmjs.com/package/korean-verification-packages) — 운전직 채용 패키지 조회, 경력 검증 패키지 조회 | - |
 
 </details>
 
 <details>
-<summary><b>사업자·기업·입찰 (63개)</b></summary>
+<summary><b>사업자·기업·입찰 (69개)</b></summary>
 
 | 분류 | 기능별 패키지 (npm·GitHub) | 패키지 없이 `apick-api`·`apick-mcp`·REST API 로 쓰는 상품 |
 | --- | --- | --- |
 | 입찰·조달 | [`korean-bid-notice`](https://www.npmjs.com/package/korean-bid-notice) — 입찰 기회 분석, 낙찰 경쟁 분석<br>[`korean-debarred-company`](https://www.npmjs.com/package/korean-debarred-company) — 부정당제재 업체 조회 | - |
 | 기업·공시 | [`korean-corp-disclosure`](https://www.npmjs.com/package/korean-corp-disclosure) — 공시 이벤트 분석, 기업 스냅샷, 재무 건전성 분석<br>[`korean-corp-finance`](https://www.npmjs.com/package/korean-corp-finance) — 기업 재무정보 | - |
-| 부동산 | [`korean-real-estate-trade`](https://www.npmjs.com/package/korean-real-estate-trade) — 매매 시장 분석, 전월세 시장 분석<br>[`korean-public-price`](https://www.npmjs.com/package/korean-public-price) — 공시가격 추이 분석, 상가·오피스텔 기준시가<br>[`korean-building-register`](https://www.npmjs.com/package/korean-building-register) — 건축물대장 조회, 건축물대장 등본 발급 접수<br>[`korean-tax-verify`](https://www.npmjs.com/package/korean-tax-verify) — 등기·증명서 발급확인, 국세 증명서 원본 확인<br>[`korean-court-auction`](https://www.npmjs.com/package/korean-court-auction) — 법원 경매 사건 조회, 법원 경매 목록 검색, 법원 경매 물건 사진, 법원 경매 신규·변경 피드<br>[`korean-land-register`](https://www.npmjs.com/package/korean-land-register) — 토지(임야)대장 등본 발급 접수<br>[`korean-realestate-registry`](https://www.npmjs.com/package/korean-realestate-registry) — 부동산 등기 검색, 부동산 등기 열람·발급<br>[`korean-corp-registry`](https://www.npmjs.com/package/korean-corp-registry) — 법인 등기 검색, 법인 등기 열람·발급 | 토지 종합 분석 · 법원 경매 문서 · 주소·필지 입지 분석 · 건축물대장 초본 발급 접수 · 등기 변동 모니터링 · 부동산종합보고서 |
+| 부동산 | [`korean-real-estate-trade`](https://www.npmjs.com/package/korean-real-estate-trade) — 매매 시장 분석, 전월세 시장 분석<br>[`korean-public-price`](https://www.npmjs.com/package/korean-public-price) — 공시가격 추이 분석, 상가·오피스텔 기준시가<br>[`korean-land-analysis`](https://www.npmjs.com/package/korean-land-analysis) — 토지 종합 분석, 주소·필지 입지 분석<br>[`korean-building-register`](https://www.npmjs.com/package/korean-building-register) — 건축물대장 조회, 건축물대장 등본 발급 접수<br>[`korean-tax-verify`](https://www.npmjs.com/package/korean-tax-verify) — 등기·증명서 발급확인, 국세 증명서 원본 확인<br>[`korean-court-auction`](https://www.npmjs.com/package/korean-court-auction) — 법원 경매 사건 조회, 법원 경매 목록 검색, 법원 경매 물건 사진, 법원 경매 신규·변경 피드<br>[`korean-court-auction-docs`](https://www.npmjs.com/package/korean-court-auction-docs) — 법원 경매 문서<br>[`korean-building-register-issue`](https://www.npmjs.com/package/korean-building-register-issue) — 건축물대장 초본 발급 접수<br>[`korean-land-register`](https://www.npmjs.com/package/korean-land-register) — 토지(임야)대장 등본 발급 접수<br>[`korean-realestate-registry`](https://www.npmjs.com/package/korean-realestate-registry) — 부동산 등기 검색, 부동산 등기 열람·발급<br>[`korean-corp-registry`](https://www.npmjs.com/package/korean-corp-registry) — 법인 등기 검색, 법인 등기 열람·발급<br>[`korean-registry-watch`](https://www.npmjs.com/package/korean-registry-watch) — 등기 변동 모니터링<br>[`korean-realestate-report`](https://www.npmjs.com/package/korean-realestate-report) — 부동산종합보고서 | 법원 경매 주소 역조회 · 법원 경매 예상 낙찰가 · 법원 경매 지역·용도 통계 · 법원 경매 시세 비교 · 법원 경매 권리관계 요약 · 법원 경매 종합 보고서 |
 | 정보 조회 | [`korean-real-estate-trade`](https://www.npmjs.com/package/korean-real-estate-trade) — 부동산 실거래가 조회 | - |
-| 사업자 | [`korean-biz-detail`](https://www.npmjs.com/package/korean-biz-detail) — 사업자 정보 조회<br>[`korean-biz-search`](https://www.npmjs.com/package/korean-biz-search) — 사업자 통합 검색<br>[`korean-venture-check`](https://www.npmjs.com/package/korean-venture-check) — 벤처기업 정보조회<br>[`korean-ecommerce-registration`](https://www.npmjs.com/package/korean-ecommerce-registration) — 통신판매업 신고 조회 | 사업자 통합 검색 Pro · 마케팅 채널 사업자 검색 · 휴대폰 번호 보유 사업자 검색 · 이메일 보유 사업자 검색 · 온라인 셀러·쇼핑몰 사업자 검색 · 신설 사업자·법인 검색 · 휴·폐업 변동 사업자 검색 · 외식·요식업 사업자 검색 · 카페·디저트 사업자 검색 · 병원·약국·의료기관 검색 · 뷰티·미용·헬스 사업자 검색 · 교육·학원·교습소 검색 · 전국 등록공장·제조업 검색 · IT·소프트웨어·스타트업 검색 · 건설·건축·인테리어 사업자 검색 · 부동산·공인중개사 검색 · 지역별 사업자 검색 · 위치 반경 기반 사업자 검색 · 근로자수·기업 규모별 검색 · 기업 재무·상장사 검색 · 벤처기업·투자유치 기업 검색 · 공공 입찰 참여 기업 검색 · 사업자 통계·시장 분석 API · B2B 영업 리드 패키지 API · 기업 종합 분석 패키지 API · 상권·지역 분석 패키지 API |
+| 사업자 | [`korean-biz-detail`](https://www.npmjs.com/package/korean-biz-detail) — 사업자 정보 조회<br>[`korean-biz-search`](https://www.npmjs.com/package/korean-biz-search) — 사업자 통합 검색<br>[`korean-business-search-pro`](https://www.npmjs.com/package/korean-business-search-pro) — 사업자 통합 검색 Pro, 기업 재무·상장사 검색, 벤처기업·투자유치 기업 검색, 공공 입찰 참여 기업 검색, 사업자 통계·시장 분석 API<br>[`korean-business-leads`](https://www.npmjs.com/package/korean-business-leads) — 마케팅 채널 사업자 검색, 휴대폰 번호 보유 사업자 검색, 이메일 보유 사업자 검색<br>[`korean-online-seller-search`](https://www.npmjs.com/package/korean-online-seller-search) — 온라인 셀러·쇼핑몰 사업자 검색<br>[`korean-new-closed-business`](https://www.npmjs.com/package/korean-new-closed-business) — 신설 사업자·법인 검색, 휴·폐업 변동 사업자 검색<br>[`korean-industry-business-search`](https://www.npmjs.com/package/korean-industry-business-search) — 외식·요식업 사업자 검색, 카페·디저트 사업자 검색, 병원·약국·의료기관 검색, 뷰티·미용·헬스 사업자 검색, 교육·학원·교습소 검색, 전국 등록공장·제조업 검색, IT·소프트웨어·스타트업 검색, 건설·건축·인테리어 사업자 검색, 부동산·공인중개사 검색<br>[`korean-business-by-area`](https://www.npmjs.com/package/korean-business-by-area) — 지역별 사업자 검색, 위치 반경 기반 사업자 검색, 근로자수·기업 규모별 검색<br>[`korean-venture-check`](https://www.npmjs.com/package/korean-venture-check) — 벤처기업 정보조회<br>[`korean-ecommerce-registration`](https://www.npmjs.com/package/korean-ecommerce-registration) — 통신판매업 신고 조회 | B2B 영업 리드 패키지 API · 기업 종합 분석 패키지 API · 상권·지역 분석 패키지 API |
 | 라이선스 정보 | - | 라이선스 정보 조회 |
 | 기업·B2B | [`korean-verification-packages`](https://www.npmjs.com/package/korean-verification-packages) — 폐업 정리 패키지 조회 | - |
 
@@ -380,24 +543,24 @@ Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npm
 | 분류 | 기능별 패키지 (npm·GitHub) | 패키지 없이 `apick-api`·`apick-mcp`·REST API 로 쓰는 상품 |
 | --- | --- | --- |
 | 진위 확인 | [`korean-id-masking`](https://www.npmjs.com/package/korean-id-masking) — 개인정보 마스킹(주민등록번호), 외국인등록증 개인정보 마스킹, 여권 개인정보 마스킹, 주민등록증 개인정보 마스킹, 운전면허증 개인정보 마스킹 | - |
-| OCR | [`korean-ocr`](https://www.npmjs.com/package/korean-ocr) — 이미지 텍스트 추출(OCR)<br>[`korean-card-ocr`](https://www.npmjs.com/package/korean-card-ocr) — 사업자 서류 판독(OCR), 결제카드 판독(OCR)<br>[`korean-id-ocr`](https://www.npmjs.com/package/korean-id-ocr) — 주민등록증 텍스트 추출(OCR), 운전면허증 텍스트 추출(OCR) | 여권 텍스트 추출(OCR) · 주민등록등본 텍스트 추출(OCR) · 외국인등록증 텍스트 추출(OCR) |
-| 파일 변환 | [`korean-face-compare`](https://www.npmjs.com/package/korean-face-compare) — 얼굴 모자이크 처리<br>[`korean-pdf-tools`](https://www.npmjs.com/package/korean-pdf-tools) — PDF 파일 DOCX 변환, PDF 파일 이미지 변환, PDF 파일 합치기, HTML PDF 변환, DOCX 파일을 PDF 파일로 변환 | JSON 데이터 EXCEL 파일 변환 · base64 이미지 변환 |
-| 파일 추출 | [`korean-image-moderation`](https://www.npmjs.com/package/korean-image-moderation) — 선정적인 컨텐츠(NSFW) 탐지, 이미지 유사도 비교 | 동영상 MP3 추출 · 동영상 미리보기 이미지 추출 · 워드클라우드 생성 |
-| 워터마크 | - | 비가시성 워터마크 삽입 · 비가시성 워터마크 조회 · PDF 워터마크 삽입 · Image 워터마크 삽입 |
-| 물체 인식 AI | [`korean-face-compare`](https://www.npmjs.com/package/korean-face-compare) — 이미지 얼굴 인식, 얼굴 유사도 비교 | eKYC 촬영 세션 · eKYC 촬영 서명 · eKYC 본인확인 |
+| OCR | [`korean-ocr`](https://www.npmjs.com/package/korean-ocr) — 이미지 텍스트 추출(OCR)<br>[`korean-card-ocr`](https://www.npmjs.com/package/korean-card-ocr) — 사업자 서류 판독(OCR), 결제카드 판독(OCR)<br>[`korean-id-ocr`](https://www.npmjs.com/package/korean-id-ocr) — 주민등록증 텍스트 추출(OCR), 운전면허증 텍스트 추출(OCR)<br>[`korean-passport-ocr`](https://www.npmjs.com/package/korean-passport-ocr) — 여권 텍스트 추출(OCR)<br>[`korean-resident-register-ocr`](https://www.npmjs.com/package/korean-resident-register-ocr) — 주민등록등본 텍스트 추출(OCR)<br>[`korean-foreigner-id-ocr`](https://www.npmjs.com/package/korean-foreigner-id-ocr) — 외국인등록증 텍스트 추출(OCR) | - |
+| 파일 변환 | [`korean-face-compare`](https://www.npmjs.com/package/korean-face-compare) — 얼굴 모자이크 처리<br>[`korean-pdf-tools`](https://www.npmjs.com/package/korean-pdf-tools) — PDF 파일 DOCX 변환, PDF 파일 이미지 변환, PDF 파일 합치기, HTML PDF 변환, DOCX 파일을 PDF 파일로 변환<br>[`korean-excel-converter`](https://www.npmjs.com/package/korean-excel-converter) — JSON 데이터 EXCEL 파일 변환, base64 이미지 변환 | - |
+| 파일 추출 | [`korean-image-moderation`](https://www.npmjs.com/package/korean-image-moderation) — 선정적인 컨텐츠(NSFW) 탐지, 이미지 유사도 비교<br>[`korean-video-tools`](https://www.npmjs.com/package/korean-video-tools) — 동영상 MP3 추출, 동영상 미리보기 이미지 추출, 워드클라우드 생성 | - |
+| 워터마크 | [`korean-watermark`](https://www.npmjs.com/package/korean-watermark) — 비가시성 워터마크 삽입, 비가시성 워터마크 조회, PDF 워터마크 삽입, Image 워터마크 삽입 | - |
+| 물체 인식 AI | [`korean-face-compare`](https://www.npmjs.com/package/korean-face-compare) — 이미지 얼굴 인식, 얼굴 유사도 비교<br>[`korean-ekyc`](https://www.npmjs.com/package/korean-ekyc) — eKYC 본인확인 | eKYC 촬영 세션 · eKYC 촬영 서명 |
 | 문서 | [`korean-form-document`](https://www.npmjs.com/package/korean-form-document) — 서식 자동작성, 서식 AI 채우기 | 문서 만들기 · 내 문서 목록 · 내 문서 열기 · 문서 수정 · 문서 삭제 · AI 문서 작성 · 문서 다운로드 견적 · 문서 DOCX 다운로드 · 문서 AI 이용 기준 · 서식·판본 불러오기 · 핵심 문서 작성 기준 · 문서 작성 보조 · 문서 검토 · 문서 첨부 목록 · 문서 첨부 추가 · 문서 첨부 삭제 · 문서·첨부 ZIP 다운로드 · 문서 PDF 다운로드 · 문서 작성 단계 견적 · 대화 문서 작성 시작 · 문서 작성 상태 · 문서 작성 추가 답변 · 문서 초안 저장 · 문서 작성 취소 · 문서 자료·규칙 검증 · 문서 완성본 확정 |
 
 </details>
 
 <details>
-<summary><b>생활·행정·세금·보험 증명서 (102개)</b></summary>
+<summary><b>생활·행정·세금·보험 증명서 (109개)</b></summary>
 
 | 분류 | 기능별 패키지 (npm·GitHub) | 패키지 없이 `apick-api`·`apick-mcp`·REST API 로 쓰는 상품 |
 | --- | --- | --- |
 | 금융 | [`korean-crypto-market`](https://www.npmjs.com/package/korean-crypto-market) — 암호화폐 통합 시세·김치프리미엄<br>[`korean-exchange-rate`](https://www.npmjs.com/package/korean-exchange-rate) — 환율 조회(월평균·연평균·일별) | - |
-| 사회보험 | [`korean-employment-cert`](https://www.npmjs.com/package/korean-employment-cert) — 재직·보험료 확인 조회<br>[`korean-pension-history`](https://www.npmjs.com/package/korean-pension-history) — 국민연금 가입내역 조회, 국민연금 경력 이력 조회, 국민연금 연금산정용 가입내역 확인서 조회, 국민연금 일시금 지급내역 조회, 국민연금 개인회생 신청용 확인서 조회, 국민연금 연금소득 원천징수영수증 조회, 국민연금 수급증명서 재 조회<br>[`korean-pension-cert`](https://www.npmjs.com/package/korean-pension-cert) — 국민연금 소득공제용 납부확인서 조회, 국민연금 가입자 가입증명 조회, 국민연금 가입자증명서 조회, 국민연금보험료 납부확인서 조회, 국민연금보험료 미납증명 조회, 국민연금 통합 조회<br>[`korean-insurance-premium-cert`](https://www.npmjs.com/package/korean-insurance-premium-cert) — 국가 건강검진 결과 조회, 사업장 4대 사회보험료 조회, 건강·연금보험료 납부 현황 조회, 건강보험 통합조회· 조회 | 국민연금 증명서 통합 조회 · 개인회생 국민연금 증빙 통합 조회 |
-| 국세 | [`korean-personal-tax-records`](https://www.npmjs.com/package/korean-personal-tax-records) — 금융소득(이자·배당) 조회, 소득자료 확인 조회, 국세 신고내역 조회, 지급명세서 제출내역 조회, 근로소득지급명세서 조회, 국세 신고서 원본 PDF 조회, 소득 통합 조회, 국세 신고·납부 통합 조회<br>[`korean-cash-receipt`](https://www.npmjs.com/package/korean-cash-receipt) — 현금영수증 소득공제 내역 조회, 현금영수증 조회, 현금영수증 취소 조회, 현금영수증 정정 조회, 현금영수증 발급내역 조회<br>[`korean-income-cert`](https://www.npmjs.com/package/korean-income-cert) — 일용·간이·용역 소득내역 조회<br>[`korean-tax-cert`](https://www.npmjs.com/package/korean-tax-cert) — 국세 납부·환급·체납 조회<br>[`korean-business-sales-purchase`](https://www.npmjs.com/package/korean-business-sales-purchase) — 가맹점 매출내역 누계 조회, 사업자 매입내역 누계 조회, 소비자 사용내역 누계 조회, 사업자 매출 조회, 사업자 매입 조회, 사업자 증빙서류 통합 조회<br>[`korean-tax-clearance-cert`](https://www.npmjs.com/package/korean-tax-clearance-cert) — 소득금액증명 조회, 부가가치세 과세표준증명 조회, 표준재무제표증명 조회, 납부내역증명(납세사실증명) 조회, 납세증명서 조회, 폐업사실증명 조회<br>[`korean-biz-registration-cert`](https://www.npmjs.com/package/korean-biz-registration-cert) — 사업자등록증명 조회<br>[`korean-etax-invoice`](https://www.npmjs.com/package/korean-etax-invoice) — 전자세금계산서 매출내역 조회, 전자세금계산서 매입내역 조회, 전자세금계산서 매출 합계표 조회, 전자세금계산서 매입 합계표 조회, 전자세금계산서 매입·매출 통계 조회, 전자세금계산서 조회, 수정세금계산서 조회, 전자세금계산서 전송 상태 조회 | 연금보험료등 소득세액 공제확인서 조회 · 전자세금계산서 거래처 목록 조회 · 전자세금계산서 내품목 목록 조회 · 소득 증빙서류 통합 조회 · 개인 국세 통합 조회 · 사업자 국세 통합 조회 |
-| 증명서 | [`korean-family-cert`](https://www.npmjs.com/package/korean-family-cert) — 기본증명서 조회, 가족관계증명서 조회, 혼인관계증명서 조회, 가족관계 증명서 통합 조회<br>[`korean-insurance-premium-cert`](https://www.npmjs.com/package/korean-insurance-premium-cert) — 건강보험료 납부확인서 조회 | - |
+| 사회보험 | [`korean-employment-cert`](https://www.npmjs.com/package/korean-employment-cert) — 재직·보험료 확인 조회<br>[`korean-pension-history`](https://www.npmjs.com/package/korean-pension-history) — 국민연금 가입내역 조회, 국민연금 경력 이력 조회, 국민연금 연금산정용 가입내역 확인서 조회, 국민연금 일시금 지급내역 조회, 국민연금 개인회생 신청용 확인서 조회, 국민연금 연금소득 원천징수영수증 조회, 국민연금 수급증명서 재 조회<br>[`korean-pension-cert`](https://www.npmjs.com/package/korean-pension-cert) — 국민연금 소득공제용 납부확인서 조회, 국민연금 가입자 가입증명 조회, 국민연금 가입자증명서 조회, 국민연금보험료 납부확인서 조회, 국민연금보험료 미납증명 조회, 국민연금 통합 조회<br>[`korean-insurance-premium-cert`](https://www.npmjs.com/package/korean-insurance-premium-cert) — 국가 건강검진 결과 조회, 사업장 4대 사회보험료 조회, 건강·연금보험료 납부 현황 조회, 건강보험 통합조회· 조회<br>[`korean-pension-certificates`](https://www.npmjs.com/package/korean-pension-certificates) — 국민연금 증명서 통합 조회, 개인회생 국민연금 증빙 통합 조회 | - |
+| 국세 | [`korean-personal-tax-records`](https://www.npmjs.com/package/korean-personal-tax-records) — 금융소득(이자·배당) 조회, 소득자료 확인 조회, 국세 신고내역 조회, 지급명세서 제출내역 조회, 근로소득지급명세서 조회, 국세 신고서 원본 PDF 조회, 소득 통합 조회, 국세 신고·납부 통합 조회<br>[`korean-cash-receipt`](https://www.npmjs.com/package/korean-cash-receipt) — 현금영수증 소득공제 내역 조회, 현금영수증 조회, 현금영수증 취소 조회, 현금영수증 정정 조회, 현금영수증 발급내역 조회<br>[`korean-income-cert`](https://www.npmjs.com/package/korean-income-cert) — 일용·간이·용역 소득내역 조회<br>[`korean-tax-cert`](https://www.npmjs.com/package/korean-tax-cert) — 국세 납부·환급·체납 조회<br>[`korean-business-sales-purchase`](https://www.npmjs.com/package/korean-business-sales-purchase) — 가맹점 매출내역 누계 조회, 사업자 매입내역 누계 조회, 소비자 사용내역 누계 조회, 사업자 매출 조회, 사업자 매입 조회, 사업자 증빙서류 통합 조회<br>[`korean-tax-clearance-cert`](https://www.npmjs.com/package/korean-tax-clearance-cert) — 소득금액증명 조회, 부가가치세 과세표준증명 조회, 표준재무제표증명 조회, 납부내역증명(납세사실증명) 조회, 납세증명서 조회, 폐업사실증명 조회<br>[`korean-pension-certificates`](https://www.npmjs.com/package/korean-pension-certificates) — 연금보험료등 소득세액 공제확인서 조회<br>[`korean-biz-registration-cert`](https://www.npmjs.com/package/korean-biz-registration-cert) — 사업자등록증명 조회<br>[`korean-etax-invoice`](https://www.npmjs.com/package/korean-etax-invoice) — 전자세금계산서 매출내역 조회, 전자세금계산서 매입내역 조회, 전자세금계산서 매출 합계표 조회, 전자세금계산서 매입 합계표 조회, 전자세금계산서 매입·매출 통계 조회, 전자세금계산서 조회, 수정세금계산서 조회, 전자세금계산서 전송 상태 조회<br>[`korean-tax-invoice-partners`](https://www.npmjs.com/package/korean-tax-invoice-partners) — 전자세금계산서 거래처 목록 조회, 전자세금계산서 내품목 목록 조회 | 소득 증빙서류 통합 조회 · 개인 국세 통합 조회 · 사업자 국세 통합 조회 |
+| 증명서 | [`korean-family-cert`](https://www.npmjs.com/package/korean-family-cert) — 기본증명서 조회, 가족관계증명서 조회, 혼인관계증명서 조회, 가족관계 증명서 통합 조회<br>[`korean-insurance-premium-cert`](https://www.npmjs.com/package/korean-insurance-premium-cert) — 건강보험료 납부확인서 조회 | 기본증명서 상세 조회 · 가족관계증명서 상세 조회 · 혼인관계증명서 상세 조회 · 입양관계증명서 조회 · 입양관계증명서 상세 조회 · 친양자입양관계증명서 조회 · 친양자입양관계증명서 상세 조회 |
 | 운전면허·범칙금 | [`korean-driver-license-check`](https://www.npmjs.com/package/korean-driver-license-check) — 운전면허 조회, 기납 과태료·범칙금 조회, 7년 무사고 조회, 운전·차량 행정 통합 조회 | 운전면허 보유·상태 조회 · 운전면허 정지기간 조회 · 운전면허 결격기간 조회 · 국제운전면허 발급 조회 · 교통 미납과태료 조회 · 교통 기납과태료 조회 · 교통 미납범칙금 조회 · 교통 기납범칙금 조회 · 교통법규 위반 사실확인 요청 조회 · 교통사고 사실확인원 대상 조회 · 교통민원 통합 조회 |
 | 지방세 | [`korean-life-records`](https://www.npmjs.com/package/korean-life-records) — 지방세 납부·환급 조회 | - |
 | 주택금융 | [`korean-housing-finance`](https://www.npmjs.com/package/korean-housing-finance) — 주택담보대출 조회, 주택자금대출 보증료 미환급금 조회, 주택연금 보증잔액 조회, 주택금융 대출진행단계 조회, 모기지론 신청결과 조회, 주택금융 통합 조회 | - |
@@ -415,9 +578,9 @@ Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npm
 
 | 분류 | 기능별 패키지 (npm·GitHub) | 패키지 없이 `apick-api`·`apick-mcp`·REST API 로 쓰는 상품 |
 | --- | --- | --- |
-| 파일 변환 | [`korean-stt`](https://www.npmjs.com/package/korean-stt) — 오디오 텍스트 변환(STT) | 음성 변조 |
-| AI | [`korean-text-summary`](https://www.npmjs.com/package/korean-text-summary) — 텍스트 요약 AI, 텍스트 다듬기 AI | LLM 모델 카탈로그·가격·컨텍스트 · LLM 채팅 API 레퍼런스 · LLM 단발 호출 가이드 · LLM 멀티챗 가이드 · LLM 챗봇 구축 가이드 · AI 에이전트(비서) 구축 가이드 · DeepSeek Flash·Pro 대화 API · LLM 대화 세션 관리 API · 한글 표기 정규화 AI |
-| AI•LLM | [`korean-ai-narration`](https://www.npmjs.com/package/korean-ai-narration) — 한국어 AI 내레이션 TTS<br>[`korean-ai-video`](https://www.npmjs.com/package/korean-ai-video) — Seedance 영상 생성 AI, Veo 영상 생성 AI, Kling 영상 생성 AI | 에이픽 이미지 AI · Gemini Omni 영상 생성 AI |
+| 파일 변환 | [`korean-stt`](https://www.npmjs.com/package/korean-stt) — 오디오 텍스트 변환(STT)<br>[`korean-voice-change`](https://www.npmjs.com/package/korean-voice-change) — 음성 변조 | - |
+| AI | [`korean-llm-chat`](https://www.npmjs.com/package/korean-llm-chat) — LLM 모델 카탈로그·가격·컨텍스트, LLM 채팅 API 레퍼런스<br>[`korean-chat-session`](https://www.npmjs.com/package/korean-chat-session) — LLM 대화 세션 관리 API<br>[`korean-text-summary`](https://www.npmjs.com/package/korean-text-summary) — 텍스트 요약 AI, 텍스트 다듬기 AI<br>[`korean-text-normalize`](https://www.npmjs.com/package/korean-text-normalize) — 한글 표기 정규화 AI | LLM 단발 호출 가이드 · LLM 멀티챗 가이드 · LLM 챗봇 구축 가이드 · AI 에이전트(비서) 구축 가이드 · DeepSeek Flash·Pro 대화 API |
+| AI•LLM | [`korean-ai-narration`](https://www.npmjs.com/package/korean-ai-narration) — 한국어 AI 내레이션 TTS<br>[`korean-image-ai`](https://www.npmjs.com/package/korean-image-ai) — 에이픽 이미지 AI<br>[`korean-ai-video`](https://www.npmjs.com/package/korean-ai-video) — Seedance 영상 생성 AI, Veo 영상 생성 AI, Kling 영상 생성 AI | Gemini Omni 영상 생성 AI |
 
 </details>
 
@@ -426,11 +589,11 @@ Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npm
 
 | 분류 | 기능별 패키지 (npm·GitHub) | 패키지 없이 `apick-api`·`apick-mcp`·REST API 로 쓰는 상품 |
 | --- | --- | --- |
-| 배송 | [`korean-parcel-tracking`](https://www.npmjs.com/package/korean-parcel-tracking) — 택배 배송조회 | 택배 배송조회(자동) |
+| 배송 | [`korean-parcel-tracking`](https://www.npmjs.com/package/korean-parcel-tracking) — 택배 배송조회<br>[`korean-parcel-auto-tracking`](https://www.npmjs.com/package/korean-parcel-auto-tracking) — 택배 배송조회(자동) | - |
 | 도메인·IP 정보 조회 | [`korean-domain-whois`](https://www.npmjs.com/package/korean-domain-whois) — 도메인으로 IP 조회, IP로 도메인 조회, IP 변경 이력 조회, WHOIS 조회<br>[`korean-geocode`](https://www.npmjs.com/package/korean-geocode) — 도메인/IP 위치 조회<br>[`korean-ip-intel`](https://www.npmjs.com/package/korean-ip-intel) — IP 평판 통합 조회 | - |
 | 사이트 정보 | [`korean-url-screenshot`](https://www.npmjs.com/package/korean-url-screenshot) — URL HTML 추출, URL 화면캡처<br>[`korean-url-to-markdown`](https://www.npmjs.com/package/korean-url-to-markdown) — URL을 Markdown·JSON으로 변환 | 웹페이지 캡처+텍스트 좌표 · URL 유사도 비교 |
 | 기타 | [`korean-holiday`](https://www.npmjs.com/package/korean-holiday) — 공휴일 조회<br>[`korean-address-search`](https://www.npmjs.com/package/korean-address-search) — 도로명주소 조회 | - |
-| 공간정보 | - | 주소 표준화·코드 변환 · 대량 주소 좌표 변환 · 좌표→주소·행정구역 · 주소 검색·정규화 · 장소 검색·거리 정렬 · 행정구역 코드 조회 · 주소 동일성 판정 · 좌표 거리·면적 측량 · GeoJSON 면적·포함 분석 · 주소 품질 진단 · 주소 자동완성 · 행정구역 경계·면적 분석 · 주변 생활시설 분석 · 입지 종합 점수 · 주소록 중복·권역 정비 |
+| 공간정보 | [`korean-address-tools`](https://www.npmjs.com/package/korean-address-tools) — 주소 표준화·코드 변환, 주소 검색·정규화, 행정구역 코드 조회, 주소 동일성 판정, 주소 품질 진단, 주소 자동완성, 주소록 중복·권역 정비<br>[`korean-geocode-batch`](https://www.npmjs.com/package/korean-geocode-batch) — 대량 주소 좌표 변환, 좌표→주소·행정구역, 장소 검색·거리 정렬<br>[`korean-geo-measure`](https://www.npmjs.com/package/korean-geo-measure) — 좌표 거리·면적 측량, GeoJSON 면적·포함 분석, 행정구역 경계·면적 분석<br>[`korean-location-score`](https://www.npmjs.com/package/korean-location-score) — 주변 생활시설 분석, 입지 종합 점수 | - |
 | 정보 조회 | [`korean-insurance-premium-cert`](https://www.npmjs.com/package/korean-insurance-premium-cert) — 고용·산재보험 사업장 부과내역 조회, 중소기업사업주 기준보수이력 조회<br>[`korean-life-records`](https://www.npmjs.com/package/korean-life-records) — 여권 발급 상태 조회, 여권 발급 이력 조회, 병적증명서 조회 | 광주 상수도요금 전자고지 신청 결과 조회 · 조회 API 공통 가이드 |
 
 </details>
@@ -441,40 +604,52 @@ Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npm
 | 분류 | 기능별 패키지 (npm·GitHub) | 패키지 없이 `apick-api`·`apick-mcp`·REST API 로 쓰는 상품 |
 | --- | --- | --- |
 | 커머스 | [`korean-app-reviews`](https://www.npmjs.com/package/korean-app-reviews) — 앱 리뷰 조회<br>[`korean-amazon-product`](https://www.npmjs.com/package/korean-amazon-product) — 아마존 상품 정보 조회 | 쿠팡 상품 조회 · 네이버 브랜드스토어 상품 조회 |
-| SNS 조회 | [`korean-youtube-data`](https://www.npmjs.com/package/korean-youtube-data) — 유튜브 검색, 유튜브 재생목록 조회, 유튜브 채널 조회, 유튜브 해시태그 영상 조회, 유튜브 댓글 조회, 유튜브 영상 정보 조회, 유튜브 썸네일 다운로드, 유튜브 자막 목록 조회, 유튜브 자막 다운로드<br>[`korean-instagram-profile`](https://www.npmjs.com/package/korean-instagram-profile) — 인스타그램 프로필 조회, 인스타그램 게시물·릴스 조회<br>[`korean-x-profile`](https://www.npmjs.com/package/korean-x-profile) — X 프로필 조회, X 게시물 조회 | 유튜브 계정 정보 조회 · 틱톡 프로필 조회 · 링크드인 프로필 조회 · 링크드인 회사 조회 · 링크드인 채용공고 조회 |
+| SNS 조회 | [`korean-youtube-data`](https://www.npmjs.com/package/korean-youtube-data) — 유튜브 검색, 유튜브 재생목록 조회, 유튜브 채널 조회, 유튜브 해시태그 영상 조회, 유튜브 댓글 조회, 유튜브 영상 정보 조회, 유튜브 썸네일 다운로드, 유튜브 자막 목록 조회, 유튜브 자막 다운로드<br>[`korean-instagram-profile`](https://www.npmjs.com/package/korean-instagram-profile) — 인스타그램 프로필 조회, 인스타그램 게시물·릴스 조회<br>[`korean-x-profile`](https://www.npmjs.com/package/korean-x-profile) — X 프로필 조회, X 게시물 조회<br>[`korean-linkedin-company`](https://www.npmjs.com/package/korean-linkedin-company) — 링크드인 회사 조회, 링크드인 채용공고 조회 | 유튜브 계정 정보 조회 · 틱톡 프로필 조회 · 링크드인 프로필 조회 |
 | 구글 검색 | [`korean-google-search`](https://www.npmjs.com/package/korean-google-search) — 구글 키워드 검색<br>[`korean-google-media-search`](https://www.npmjs.com/package/korean-google-media-search) — 구글 이미지 검색(키워드로 검색), 구글 뉴스 검색, 구글 쇼핑 검색, 구글 지도 장소 검색, 구글 검색 순위 확인<br>[`korean-reverse-image-search`](https://www.npmjs.com/package/korean-reverse-image-search) — 구글 렌즈 검색(이미지로 검색) | - |
 
 </details>
 
-## 자주 묻는 질문
+## 자주 묻는 질문 / FAQ
 
 **어떤 신분증을 확인할 수 있나요?**
 
 주민등록증, 운전면허증, 여권, 외국인등록증의 진위를 각각 확인합니다.
 
+**Which IDs can be verified?**
+
+It verifies the authenticity of resident registration cards, driver's licenses, passports, and foreigner registration cards individually.
+
 **개인정보는 저장되나요?**
 
 이 라이브러리는 입력값을 에이픽 API 로 전달만 하며 자체 저장소를 두지 않습니다.
+
+**Is personal information stored?**
+
+This library only passes the input values to the Apick API and has no storage of its own.
 
 **조회가 실패하면 요금이 나가나요?**
 
 오류 응답은 요금이 차감되지 않습니다.
 
-## 함께 쓰는 라이브러리
+**Am I charged if the lookup fails?**
 
-| 패키지 | npm | GitHub |
+Error responses are not charged.
+
+## 함께 쓰는 라이브러리 / Related packages
+
+| 패키지 Package | npm | GitHub |
 | --- | --- | --- |
 | korean-account-holder | [npm](https://www.npmjs.com/package/korean-account-holder) | [GitHub](https://github.com/lead788/korean-account-holder) |
 | korean-ocr | [npm](https://www.npmjs.com/package/korean-ocr) | [GitHub](https://github.com/lead788/korean-ocr) |
 
-## 링크
+## 링크 / Links
 
-- [개발가이드](https://apick.app/dev_guide/identi_card1?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify)
-- [에이픽](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify)
-- 통합 SDK(모든 상품): [`apick-api`](https://www.npmjs.com/package/apick-api) · [GitHub](https://github.com/lead788/apick-api)
-- AI 도구(MCP, 모든 상품): [`apick-mcp`](https://www.npmjs.com/package/apick-mcp) · [GitHub](https://github.com/lead788/apick-mcp)
-- 기능별 패키지 전체 모음: [awesome-korean-api](https://github.com/lead788/awesome-korean-api)
+- [개발가이드 Developer guide](https://apick.app/dev_guide/identi_card1?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify)
+- [에이픽 APICK](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-id-verify)
+- 통합 SDK(모든 상품) / Unified SDK: [`apick-api`](https://www.npmjs.com/package/apick-api) · [GitHub](https://github.com/lead788/apick-api)
+- AI 도구(MCP, 모든 상품) / MCP tools: [`apick-mcp`](https://www.npmjs.com/package/apick-mcp) · [GitHub](https://github.com/lead788/apick-mcp)
+- 기능별 패키지 전체 모음 / All feature packages: [awesome-korean-api](https://github.com/lead788/awesome-korean-api)
 
-## 라이선스
+## 라이선스 / License
 
 MIT
